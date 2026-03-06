@@ -1,0 +1,126 @@
+name: TextEditor
+options:
+  bundleIdPrefix: com.rvb071
+  deploymentTarget:
+    iOS: "26.0"
+    macOS: "26.0"
+  xcodeVersion: "26.3"
+  generateEmptyDirectories: true
+  groupSortPosition: top
+  createIntermediateGroups: true
+
+settings:
+  base:
+    SWIFT_VERSION: "6.0"
+    SWIFT_STRICT_CONCURRENCY: complete
+    ENABLE_USER_SCRIPT_SANDBOXING: true
+    ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+
+packages:
+  swift-markdown:
+    url: https://github.com/swiftlang/swift-markdown.git
+    from: "0.5.0"
+
+targets:
+  TextEditor_iOS:
+    type: application
+    platform: iOS
+    sources:
+      - path: TextEditor
+        excludes:
+          - "**/.DS_Store"
+    resources:
+      - path: TextEditor/Resources/Assets.xcassets
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.rvb071.texteditor
+        PRODUCT_NAME: TextEditor
+        MARKETING_VERSION: "1.0.0"
+        CURRENT_PROJECT_VERSION: "1"
+        INFOPLIST_KEY_CFBundleDisplayName: TextEditor
+        INFOPLIST_KEY_LSApplicationCategoryType: "public.app-category.productivity"
+        GENERATE_INFOPLIST_FILE: true
+        SWIFT_EMIT_LOC_STRINGS: true
+      configs:
+        Debug:
+          SWIFT_ACTIVE_COMPILATION_CONDITIONS: DEBUG
+        Release:
+          SWIFT_OPTIMIZATION_LEVEL: -O
+    dependencies:
+      - package: swift-markdown
+        product: Markdown
+
+  TextEditor_macOS:
+    type: application
+    platform: macOS
+    sources:
+      - path: TextEditor
+        excludes:
+          - "**/.DS_Store"
+    resources:
+      - path: TextEditor/Resources/Assets.xcassets
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.rvb071.texteditor
+        PRODUCT_NAME: TextEditor
+        MARKETING_VERSION: "1.0.0"
+        CURRENT_PROJECT_VERSION: "1"
+        INFOPLIST_KEY_CFBundleDisplayName: TextEditor
+        INFOPLIST_KEY_LSApplicationCategoryType: "public.app-category.productivity"
+        GENERATE_INFOPLIST_FILE: true
+        SWIFT_EMIT_LOC_STRINGS: true
+      configs:
+        Debug:
+          SWIFT_ACTIVE_COMPILATION_CONDITIONS: DEBUG
+        Release:
+          SWIFT_OPTIMIZATION_LEVEL: -O
+    dependencies:
+      - package: swift-markdown
+        product: Markdown
+
+  TextEditorTests_iOS:
+    type: bundle.unit-test
+    platform: iOS
+    sources:
+      - path: TextEditorTests
+    dependencies:
+      - target: TextEditor_iOS
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.rvb071.texteditor.tests
+        GENERATE_INFOPLIST_FILE: true
+
+  TextEditorTests_macOS:
+    type: bundle.unit-test
+    platform: macOS
+    sources:
+      - path: TextEditorTests
+    dependencies:
+      - target: TextEditor_macOS
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.rvb071.texteditor.tests
+        GENERATE_INFOPLIST_FILE: true
+
+schemes:
+  TextEditor-iOS:
+    build:
+      targets:
+        TextEditor_iOS: all
+    run:
+      config: Debug
+    test:
+      config: Debug
+      targets:
+        - TextEditorTests_iOS
+
+  TextEditor-macOS:
+    build:
+      targets:
+        TextEditor_macOS: all
+    run:
+      config: Debug
+    test:
+      config: Debug
+      targets:
+        - TextEditorTests_macOS

@@ -1,0 +1,907 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 77;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		00326FE7C92A0FC1EF05C359 /* GitHubAuthView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0431D2C66841485562FB3FDE /* GitHubAuthView.swift */; };
+		080A0CA3FC881720303BC3CB /* SettingsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = BBAF07C151D15AA3C4A04BCF /* SettingsView.swift */; };
+		0B74B8CCE30DD3E6B635F0A6 /* EditorContainerView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5A7F464FCF4CA5CC386037E1 /* EditorContainerView.swift */; };
+		0F3876A5F400A68088B39138 /* CommitSheetView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 89D96C33199D902DFD8CA249 /* CommitSheetView.swift */; };
+		1011A0A12BC6DBDE4569E802 /* FileTreeView.swift in Sources */ = {isa = PBXBuildFile; fileRef = C11CCC3062C2CC0F1DF0AB40 /* FileTreeView.swift */; };
+		115D8C579B57FAEEB03B08E7 /* MarkdownEditorView.swift in Sources */ = {isa = PBXBuildFile; fileRef = B8CCDBFD3ED435AD0D882A97 /* MarkdownEditorView.swift */; };
+		15930F98E5A3E85F6460CD99 /* EditorSettings.swift in Sources */ = {isa = PBXBuildFile; fileRef = 36FFCF37EFFE57354F05D2C4 /* EditorSettings.swift */; };
+		15AE1DF5270097601DABFB06 /* GitHubFile.swift in Sources */ = {isa = PBXBuildFile; fileRef = B2EA04C844934AA968D61439 /* GitHubFile.swift */; };
+		1772F2746B6DCB944E600CDF /* Markdown in Frameworks */ = {isa = PBXBuildFile; productRef = 560D87D7989E85383B969DF8 /* Markdown */; };
+		17FC7E4ECDF80FE98CFB5FCB /* Markdown in Frameworks */ = {isa = PBXBuildFile; productRef = 087B16F7F1D9B633FC4C800A /* Markdown */; };
+		1CBFF6E41B478B3F4B47152D /* MarkdownService.swift in Sources */ = {isa = PBXBuildFile; fileRef = D70A00255A1EB9076D66F0CC /* MarkdownService.swift */; };
+		20442842DC649C3C62B5D281 /* DocumentService.swift in Sources */ = {isa = PBXBuildFile; fileRef = EEC63600621AB2AFC5F57B79 /* DocumentService.swift */; };
+		23DC2E1AEEB32C1F586D0AFB /* CommitSheetView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 89D96C33199D902DFD8CA249 /* CommitSheetView.swift */; };
+		2608BC93B446D21752BB2B39 /* EditorContainerView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5A7F464FCF4CA5CC386037E1 /* EditorContainerView.swift */; };
+		2B6A6D0623CF0E35674D20B0 /* TextEditorTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = A8CC3797FB25894068A1E82A /* TextEditorTests.swift */; };
+		310406D488ADABC27187DB20 /* ContentView.swift in Sources */ = {isa = PBXBuildFile; fileRef = EA20A12FC23D7403004578B9 /* ContentView.swift */; };
+		31E642829A09DAE4E911A1C6 /* Document.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3853DD9BECACCA232ECFF254 /* Document.swift */; };
+		3BB192123A77060DD296CED1 /* SettingsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = BBAF07C151D15AA3C4A04BCF /* SettingsView.swift */; };
+		3D23A2AF255947AA19EA5918 /* GitHubSettingsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2D937272809BC7B2EE9C69DC /* GitHubSettingsView.swift */; };
+		4413F35038199BF2E8CD9209 /* Document.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3853DD9BECACCA232ECFF254 /* Document.swift */; };
+		4833238D8559EBF27CABE20C /* DocumentService.swift in Sources */ = {isa = PBXBuildFile; fileRef = EEC63600621AB2AFC5F57B79 /* DocumentService.swift */; };
+		492E6E15B5A41324A8832871 /* AttributedStringBuilder.swift in Sources */ = {isa = PBXBuildFile; fileRef = 73A9E6BD662CD7233AF48F07 /* AttributedStringBuilder.swift */; };
+		4C41D8AF9C25D062C5B9976A /* SplitEditorView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 80EDDD684E86102B01F176DF /* SplitEditorView.swift */; };
+		4D530B8B49C71FDE2DBD5CDE /* SidebarView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 892F2AA7C328AFBF7C0C8B30 /* SidebarView.swift */; };
+		4FD6E7C32CFF3EFF6240E98B /* EditorToolbar.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2D04C243B894E97389424320 /* EditorToolbar.swift */; };
+		5338B0ECCDF73DBBF049FC7F /* SplitEditorView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 80EDDD684E86102B01F176DF /* SplitEditorView.swift */; };
+		56A2B872707A87913585916E /* MarkdownFormat.swift in Sources */ = {isa = PBXBuildFile; fileRef = D4CE86B5839F11727BDD478E /* MarkdownFormat.swift */; };
+		59D6C20A4864CB6CE8229652 /* DocumentTabsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = C3D57B1858675600A112B0A2 /* DocumentTabsView.swift */; };
+		5DFA4A289E0AE8CD3D42F9E3 /* GitHubService.swift in Sources */ = {isa = PBXBuildFile; fileRef = 793A7F7F393A804F42B68E2E /* GitHubService.swift */; };
+		60BDBFE2DF233B337F5D67D6 /* EditorSettings.swift in Sources */ = {isa = PBXBuildFile; fileRef = 36FFCF37EFFE57354F05D2C4 /* EditorSettings.swift */; };
+		62A909026CEB008D5D6F72E0 /* MarkdownPreviewView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 36280FCF9F636FEEB8847F3B /* MarkdownPreviewView.swift */; };
+		660C0E091BE8E4F30001BB55 /* TextEditorApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 067F41BA9B049E52C9C18806 /* TextEditorApp.swift */; };
+		66F4387C36E8D707EF594185 /* GitHubRepository.swift in Sources */ = {isa = PBXBuildFile; fileRef = A29B523302AEB3693F4A6D4B /* GitHubRepository.swift */; };
+		6EC31F6F9848783DECCE8EE9 /* RepositoryListView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 24AFE89315D9E07865B2E6A9 /* RepositoryListView.swift */; };
+		7B0B9D285D49E79CEE6CB422 /* GitHubAuthService.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5C7AF98C6131B1FFB2317130 /* GitHubAuthService.swift */; };
+		7CEAB4F93EC8176A23271082 /* MarkdownPreviewView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 36280FCF9F636FEEB8847F3B /* MarkdownPreviewView.swift */; };
+		7E846219F4494485705AEAB8 /* MarkdownEditorView.swift in Sources */ = {isa = PBXBuildFile; fileRef = B8CCDBFD3ED435AD0D882A97 /* MarkdownEditorView.swift */; };
+		82C6C3475ABDE5040881CD2C /* GitHubFile.swift in Sources */ = {isa = PBXBuildFile; fileRef = B2EA04C844934AA968D61439 /* GitHubFile.swift */; };
+		867B7AB07680E926E250D9D9 /* LocalFilesSection.swift in Sources */ = {isa = PBXBuildFile; fileRef = D753252170CCA71B3D7C4464 /* LocalFilesSection.swift */; };
+		91C1EC17AC56D73C0EF2EA90 /* GitHubAuthView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0431D2C66841485562FB3FDE /* GitHubAuthView.swift */; };
+		9BCF8C03A8E06A9C2639F098 /* MarkdownFormat.swift in Sources */ = {isa = PBXBuildFile; fileRef = D4CE86B5839F11727BDD478E /* MarkdownFormat.swift */; };
+		9C1A6756942E198D083AEE5A /* SidebarView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 892F2AA7C328AFBF7C0C8B30 /* SidebarView.swift */; };
+		A011C90D49894A1C658B35BE /* AttributedStringBuilder.swift in Sources */ = {isa = PBXBuildFile; fileRef = 73A9E6BD662CD7233AF48F07 /* AttributedStringBuilder.swift */; };
+		A2415B89559721AA36361831 /* MarkdownService.swift in Sources */ = {isa = PBXBuildFile; fileRef = D70A00255A1EB9076D66F0CC /* MarkdownService.swift */; };
+		A60463A44412D9E35DF97C87 /* ContentView.swift in Sources */ = {isa = PBXBuildFile; fileRef = EA20A12FC23D7403004578B9 /* ContentView.swift */; };
+		A65B435DE1D025AD9E4913DA /* RepositoryListView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 24AFE89315D9E07865B2E6A9 /* RepositoryListView.swift */; };
+		A7F636193DC5DA7BB70B9488 /* GitHubAuthService.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5C7AF98C6131B1FFB2317130 /* GitHubAuthService.swift */; };
+		B55061E5A498BFF712AA1725 /* KeychainHelper.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8454D22CA63F102050A7D418 /* KeychainHelper.swift */; };
+		B900B05D40B8D592ADA77495 /* GitHubAuthModels.swift in Sources */ = {isa = PBXBuildFile; fileRef = BF5BED89F317C1DF092F67C6 /* GitHubAuthModels.swift */; };
+		C084AA8F23A28A945D2EEB53 /* KeychainHelper.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8454D22CA63F102050A7D418 /* KeychainHelper.swift */; };
+		C260268E176163A92E50AA1A /* EditorToolbar.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2D04C243B894E97389424320 /* EditorToolbar.swift */; };
+		C38AFF55E6CED632D41897F2 /* TextEditorTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = A8CC3797FB25894068A1E82A /* TextEditorTests.swift */; };
+		C91F9225CBCAFAF56AA779DF /* DocumentTabsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = C3D57B1858675600A112B0A2 /* DocumentTabsView.swift */; };
+		D1C7E9BB3A9EF731F4AE9AC3 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 4627560D23766F7582D9E419 /* Assets.xcassets */; };
+		D37BD08B2AE8A868FBD005C8 /* WelcomeView.swift in Sources */ = {isa = PBXBuildFile; fileRef = AC103309C57143F2B2F82903 /* WelcomeView.swift */; };
+		D382FC3D7A2ED2ACC4836C22 /* GitHubService.swift in Sources */ = {isa = PBXBuildFile; fileRef = 793A7F7F393A804F42B68E2E /* GitHubService.swift */; };
+		E110C15B59E9368777FC56FC /* GitHubRepository.swift in Sources */ = {isa = PBXBuildFile; fileRef = A29B523302AEB3693F4A6D4B /* GitHubRepository.swift */; };
+		E2916DE8AFC69D45B4FD7CA3 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 4627560D23766F7582D9E419 /* Assets.xcassets */; };
+		E33A1511EAF9912FAFD0FE99 /* TextEditorApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 067F41BA9B049E52C9C18806 /* TextEditorApp.swift */; };
+		E42BBA55365B339A34AE2344 /* WelcomeView.swift in Sources */ = {isa = PBXBuildFile; fileRef = AC103309C57143F2B2F82903 /* WelcomeView.swift */; };
+		E453EF1EAECED7971778BC6F /* GitHubAuthModels.swift in Sources */ = {isa = PBXBuildFile; fileRef = BF5BED89F317C1DF092F67C6 /* GitHubAuthModels.swift */; };
+		EF0EC4F28AEB2D4429EBE4E9 /* FileTreeView.swift in Sources */ = {isa = PBXBuildFile; fileRef = C11CCC3062C2CC0F1DF0AB40 /* FileTreeView.swift */; };
+		F4C83D5A352E5BDD2A9A2C19 /* GitHubSettingsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2D937272809BC7B2EE9C69DC /* GitHubSettingsView.swift */; };
+		F8FB3361D237FA42FB15613E /* LocalFilesSection.swift in Sources */ = {isa = PBXBuildFile; fileRef = D753252170CCA71B3D7C4464 /* LocalFilesSection.swift */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXContainerItemProxy section */
+		4F66CF950965C832048AD903 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 4C5901A69A3B54402B0C5A20 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = FAEDAD1B13B21B9BF2E76F5B;
+			remoteInfo = TextEditor_iOS;
+		};
+		5E4D6BC18B3784C2A4A88A69 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 4C5901A69A3B54402B0C5A20 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 3A6C787D96AD46C328556FEF;
+			remoteInfo = TextEditor_macOS;
+		};
+/* End PBXContainerItemProxy section */
+
+/* Begin PBXFileReference section */
+		0431D2C66841485562FB3FDE /* GitHubAuthView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GitHubAuthView.swift; sourceTree = "<group>"; };
+		067F41BA9B049E52C9C18806 /* TextEditorApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TextEditorApp.swift; sourceTree = "<group>"; };
+		109AEF0AAFC2062DE1EE26C0 /* TextEditorTests_iOS.xctest */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.cfbundle; path = TextEditorTests_iOS.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		24AFE89315D9E07865B2E6A9 /* RepositoryListView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RepositoryListView.swift; sourceTree = "<group>"; };
+		2D04C243B894E97389424320 /* EditorToolbar.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = EditorToolbar.swift; sourceTree = "<group>"; };
+		2D937272809BC7B2EE9C69DC /* GitHubSettingsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GitHubSettingsView.swift; sourceTree = "<group>"; };
+		36280FCF9F636FEEB8847F3B /* MarkdownPreviewView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MarkdownPreviewView.swift; sourceTree = "<group>"; };
+		36FFCF37EFFE57354F05D2C4 /* EditorSettings.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = EditorSettings.swift; sourceTree = "<group>"; };
+		3853DD9BECACCA232ECFF254 /* Document.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Document.swift; sourceTree = "<group>"; };
+		4627560D23766F7582D9E419 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
+		4C6B909F1EF125CE7050E0B3 /* TextEditorTests_macOS.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = TextEditorTests_macOS.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		5A7F464FCF4CA5CC386037E1 /* EditorContainerView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = EditorContainerView.swift; sourceTree = "<group>"; };
+		5C7AF98C6131B1FFB2317130 /* GitHubAuthService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GitHubAuthService.swift; sourceTree = "<group>"; };
+		73A9E6BD662CD7233AF48F07 /* AttributedStringBuilder.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AttributedStringBuilder.swift; sourceTree = "<group>"; };
+		745181EF39D6EA2334BF7754 /* TextEditor_macOS.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = TextEditor_macOS.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		793A7F7F393A804F42B68E2E /* GitHubService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GitHubService.swift; sourceTree = "<group>"; };
+		80EDDD684E86102B01F176DF /* SplitEditorView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SplitEditorView.swift; sourceTree = "<group>"; };
+		82A6953205F5D47F73EA7B1B /* TextEditor_iOS.app */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.application; path = TextEditor_iOS.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		8454D22CA63F102050A7D418 /* KeychainHelper.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = KeychainHelper.swift; sourceTree = "<group>"; };
+		892F2AA7C328AFBF7C0C8B30 /* SidebarView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SidebarView.swift; sourceTree = "<group>"; };
+		89D96C33199D902DFD8CA249 /* CommitSheetView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CommitSheetView.swift; sourceTree = "<group>"; };
+		A29B523302AEB3693F4A6D4B /* GitHubRepository.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GitHubRepository.swift; sourceTree = "<group>"; };
+		A8CC3797FB25894068A1E82A /* TextEditorTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TextEditorTests.swift; sourceTree = "<group>"; };
+		AC103309C57143F2B2F82903 /* WelcomeView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WelcomeView.swift; sourceTree = "<group>"; };
+		B2EA04C844934AA968D61439 /* GitHubFile.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GitHubFile.swift; sourceTree = "<group>"; };
+		B8CCDBFD3ED435AD0D882A97 /* MarkdownEditorView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MarkdownEditorView.swift; sourceTree = "<group>"; };
+		BBAF07C151D15AA3C4A04BCF /* SettingsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SettingsView.swift; sourceTree = "<group>"; };
+		BF5BED89F317C1DF092F67C6 /* GitHubAuthModels.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GitHubAuthModels.swift; sourceTree = "<group>"; };
+		C11CCC3062C2CC0F1DF0AB40 /* FileTreeView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FileTreeView.swift; sourceTree = "<group>"; };
+		C3D57B1858675600A112B0A2 /* DocumentTabsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DocumentTabsView.swift; sourceTree = "<group>"; };
+		D4CE86B5839F11727BDD478E /* MarkdownFormat.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MarkdownFormat.swift; sourceTree = "<group>"; };
+		D70A00255A1EB9076D66F0CC /* MarkdownService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MarkdownService.swift; sourceTree = "<group>"; };
+		D753252170CCA71B3D7C4464 /* LocalFilesSection.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LocalFilesSection.swift; sourceTree = "<group>"; };
+		EA20A12FC23D7403004578B9 /* ContentView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ContentView.swift; sourceTree = "<group>"; };
+		EEC63600621AB2AFC5F57B79 /* DocumentService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DocumentService.swift; sourceTree = "<group>"; };
+/* End PBXFileReference section */
+
+/* Begin PBXFrameworksBuildPhase section */
+		0A32EB9E793DAD8B9AB6E8EF /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				1772F2746B6DCB944E600CDF /* Markdown in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		E51DE9B1838FA3127F590BB6 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				17FC7E4ECDF80FE98CFB5FCB /* Markdown in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXFrameworksBuildPhase section */
+
+/* Begin PBXGroup section */
+		08738C27882EFADB74E76C8A /* Services */ = {
+			isa = PBXGroup;
+			children = (
+				EEC63600621AB2AFC5F57B79 /* DocumentService.swift */,
+				5C7AF98C6131B1FFB2317130 /* GitHubAuthService.swift */,
+				793A7F7F393A804F42B68E2E /* GitHubService.swift */,
+				8454D22CA63F102050A7D418 /* KeychainHelper.swift */,
+				D70A00255A1EB9076D66F0CC /* MarkdownService.swift */,
+			);
+			path = Services;
+			sourceTree = "<group>";
+		};
+		0BAFB570274073A377382860 /* Components */ = {
+			isa = PBXGroup;
+			children = (
+				89D96C33199D902DFD8CA249 /* CommitSheetView.swift */,
+				AC103309C57143F2B2F82903 /* WelcomeView.swift */,
+			);
+			path = Components;
+			sourceTree = "<group>";
+		};
+		1510690D1D346F6BE5A1152E /* App */ = {
+			isa = PBXGroup;
+			children = (
+				EA20A12FC23D7403004578B9 /* ContentView.swift */,
+				067F41BA9B049E52C9C18806 /* TextEditorApp.swift */,
+			);
+			path = App;
+			sourceTree = "<group>";
+		};
+		208EC87AF8CAF3A421EA5648 /* Settings */ = {
+			isa = PBXGroup;
+			children = (
+				2D937272809BC7B2EE9C69DC /* GitHubSettingsView.swift */,
+				BBAF07C151D15AA3C4A04BCF /* SettingsView.swift */,
+			);
+			path = Settings;
+			sourceTree = "<group>";
+		};
+		23055D433F569499ADCE9DA2 /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				82A6953205F5D47F73EA7B1B /* TextEditor_iOS.app */,
+				745181EF39D6EA2334BF7754 /* TextEditor_macOS.app */,
+				109AEF0AAFC2062DE1EE26C0 /* TextEditorTests_iOS.xctest */,
+				4C6B909F1EF125CE7050E0B3 /* TextEditorTests_macOS.xctest */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+		5F363433106930A3B64CFBC4 /* Editor */ = {
+			isa = PBXGroup;
+			children = (
+				C3D57B1858675600A112B0A2 /* DocumentTabsView.swift */,
+				5A7F464FCF4CA5CC386037E1 /* EditorContainerView.swift */,
+				2D04C243B894E97389424320 /* EditorToolbar.swift */,
+				B8CCDBFD3ED435AD0D882A97 /* MarkdownEditorView.swift */,
+				80EDDD684E86102B01F176DF /* SplitEditorView.swift */,
+			);
+			path = Editor;
+			sourceTree = "<group>";
+		};
+		61F9A973A5EAA7FF36E5758D /* TextEditor */ = {
+			isa = PBXGroup;
+			children = (
+				1510690D1D346F6BE5A1152E /* App */,
+				7FBC3701837F4E38A82B141C /* Models */,
+				E74AFEB2F53996ADD3FF855E /* Resources */,
+				08738C27882EFADB74E76C8A /* Services */,
+				B58F8433FCA460215A469BA2 /* Utilities */,
+				C8DFE60DC1ED0DE99C682708 /* Views */,
+			);
+			path = TextEditor;
+			sourceTree = "<group>";
+		};
+		723630C8E05C299A3B0EC8E3 /* Preview */ = {
+			isa = PBXGroup;
+			children = (
+				36280FCF9F636FEEB8847F3B /* MarkdownPreviewView.swift */,
+			);
+			path = Preview;
+			sourceTree = "<group>";
+		};
+		7FBC3701837F4E38A82B141C /* Models */ = {
+			isa = PBXGroup;
+			children = (
+				3853DD9BECACCA232ECFF254 /* Document.swift */,
+				36FFCF37EFFE57354F05D2C4 /* EditorSettings.swift */,
+				BF5BED89F317C1DF092F67C6 /* GitHubAuthModels.swift */,
+				B2EA04C844934AA968D61439 /* GitHubFile.swift */,
+				A29B523302AEB3693F4A6D4B /* GitHubRepository.swift */,
+			);
+			path = Models;
+			sourceTree = "<group>";
+		};
+		A3DED324D519053068397BE4 /* TextEditorTests */ = {
+			isa = PBXGroup;
+			children = (
+				A8CC3797FB25894068A1E82A /* TextEditorTests.swift */,
+			);
+			path = TextEditorTests;
+			sourceTree = "<group>";
+		};
+		B2D7CD9743C6902C10BD4B1F = {
+			isa = PBXGroup;
+			children = (
+				61F9A973A5EAA7FF36E5758D /* TextEditor */,
+				A3DED324D519053068397BE4 /* TextEditorTests */,
+				23055D433F569499ADCE9DA2 /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+		B58F8433FCA460215A469BA2 /* Utilities */ = {
+			isa = PBXGroup;
+			children = (
+				73A9E6BD662CD7233AF48F07 /* AttributedStringBuilder.swift */,
+				D4CE86B5839F11727BDD478E /* MarkdownFormat.swift */,
+			);
+			path = Utilities;
+			sourceTree = "<group>";
+		};
+		C8DFE60DC1ED0DE99C682708 /* Views */ = {
+			isa = PBXGroup;
+			children = (
+				ECEC66F2C20C4245CCF00299 /* Auth */,
+				0BAFB570274073A377382860 /* Components */,
+				5F363433106930A3B64CFBC4 /* Editor */,
+				723630C8E05C299A3B0EC8E3 /* Preview */,
+				208EC87AF8CAF3A421EA5648 /* Settings */,
+				FE51C59F8F80C76148C1E5E2 /* Sidebar */,
+			);
+			path = Views;
+			sourceTree = "<group>";
+		};
+		E74AFEB2F53996ADD3FF855E /* Resources */ = {
+			isa = PBXGroup;
+			children = (
+				4627560D23766F7582D9E419 /* Assets.xcassets */,
+			);
+			path = Resources;
+			sourceTree = "<group>";
+		};
+		ECEC66F2C20C4245CCF00299 /* Auth */ = {
+			isa = PBXGroup;
+			children = (
+				0431D2C66841485562FB3FDE /* GitHubAuthView.swift */,
+			);
+			path = Auth;
+			sourceTree = "<group>";
+		};
+		FE51C59F8F80C76148C1E5E2 /* Sidebar */ = {
+			isa = PBXGroup;
+			children = (
+				C11CCC3062C2CC0F1DF0AB40 /* FileTreeView.swift */,
+				D753252170CCA71B3D7C4464 /* LocalFilesSection.swift */,
+				24AFE89315D9E07865B2E6A9 /* RepositoryListView.swift */,
+				892F2AA7C328AFBF7C0C8B30 /* SidebarView.swift */,
+			);
+			path = Sidebar;
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		3A6C787D96AD46C328556FEF /* TextEditor_macOS */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = F4A3E1537D5C76C44E075BB9 /* Build configuration list for PBXNativeTarget "TextEditor_macOS" */;
+			buildPhases = (
+				0C3987168D9BC2FF32FF611B /* Sources */,
+				B3A8B8ADC894DD0930B6C40A /* Resources */,
+				0A32EB9E793DAD8B9AB6E8EF /* Frameworks */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = TextEditor_macOS;
+			packageProductDependencies = (
+				560D87D7989E85383B969DF8 /* Markdown */,
+			);
+			productName = TextEditor_macOS;
+			productReference = 745181EF39D6EA2334BF7754 /* TextEditor_macOS.app */;
+			productType = "com.apple.product-type.application";
+		};
+		517946FC4207D2F7B28912AC /* TextEditorTests_macOS */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = B78552D2561B18208B3ED5EE /* Build configuration list for PBXNativeTarget "TextEditorTests_macOS" */;
+			buildPhases = (
+				B85E35AB2B5F0A3B68A1A211 /* Sources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				901027E1DD78F50C790A34C4 /* PBXTargetDependency */,
+			);
+			name = TextEditorTests_macOS;
+			packageProductDependencies = (
+			);
+			productName = TextEditorTests_macOS;
+			productReference = 4C6B909F1EF125CE7050E0B3 /* TextEditorTests_macOS.xctest */;
+			productType = "com.apple.product-type.bundle.unit-test";
+		};
+		D91E463B90ECA69921728E0D /* TextEditorTests_iOS */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 2ABD07E395E563129144F8B3 /* Build configuration list for PBXNativeTarget "TextEditorTests_iOS" */;
+			buildPhases = (
+				4479BFCA52EC63A8BABA855E /* Sources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				2D557CDC48A0C7E094D5CA16 /* PBXTargetDependency */,
+			);
+			name = TextEditorTests_iOS;
+			packageProductDependencies = (
+			);
+			productName = TextEditorTests_iOS;
+			productReference = 109AEF0AAFC2062DE1EE26C0 /* TextEditorTests_iOS.xctest */;
+			productType = "com.apple.product-type.bundle.unit-test";
+		};
+		FAEDAD1B13B21B9BF2E76F5B /* TextEditor_iOS */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = F25524C8678075EF27F7E0CA /* Build configuration list for PBXNativeTarget "TextEditor_iOS" */;
+			buildPhases = (
+				99C6AF990242713486B00743 /* Sources */,
+				06525030E79F11DEF7446C20 /* Resources */,
+				E51DE9B1838FA3127F590BB6 /* Frameworks */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = TextEditor_iOS;
+			packageProductDependencies = (
+				087B16F7F1D9B633FC4C800A /* Markdown */,
+			);
+			productName = TextEditor_iOS;
+			productReference = 82A6953205F5D47F73EA7B1B /* TextEditor_iOS.app */;
+			productType = "com.apple.product-type.application";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		4C5901A69A3B54402B0C5A20 /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = YES;
+				LastUpgradeCheck = 2630;
+			};
+			buildConfigurationList = 6FE7B564B7C8B2C188D06833 /* Build configuration list for PBXProject "TextEditor" */;
+			compatibilityVersion = "Xcode 14.0";
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				Base,
+				en,
+			);
+			mainGroup = B2D7CD9743C6902C10BD4B1F;
+			minimizedProjectReferenceProxies = 1;
+			packageReferences = (
+				C842F826C50B60235D9A5B5C /* XCRemoteSwiftPackageReference "swift-markdown" */,
+			);
+			preferredProjectObjectVersion = 77;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				D91E463B90ECA69921728E0D /* TextEditorTests_iOS */,
+				517946FC4207D2F7B28912AC /* TextEditorTests_macOS */,
+				FAEDAD1B13B21B9BF2E76F5B /* TextEditor_iOS */,
+				3A6C787D96AD46C328556FEF /* TextEditor_macOS */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		06525030E79F11DEF7446C20 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				E2916DE8AFC69D45B4FD7CA3 /* Assets.xcassets in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		B3A8B8ADC894DD0930B6C40A /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				D1C7E9BB3A9EF731F4AE9AC3 /* Assets.xcassets in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		0C3987168D9BC2FF32FF611B /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				492E6E15B5A41324A8832871 /* AttributedStringBuilder.swift in Sources */,
+				23DC2E1AEEB32C1F586D0AFB /* CommitSheetView.swift in Sources */,
+				A60463A44412D9E35DF97C87 /* ContentView.swift in Sources */,
+				4413F35038199BF2E8CD9209 /* Document.swift in Sources */,
+				20442842DC649C3C62B5D281 /* DocumentService.swift in Sources */,
+				C91F9225CBCAFAF56AA779DF /* DocumentTabsView.swift in Sources */,
+				0B74B8CCE30DD3E6B635F0A6 /* EditorContainerView.swift in Sources */,
+				15930F98E5A3E85F6460CD99 /* EditorSettings.swift in Sources */,
+				4FD6E7C32CFF3EFF6240E98B /* EditorToolbar.swift in Sources */,
+				EF0EC4F28AEB2D4429EBE4E9 /* FileTreeView.swift in Sources */,
+				B900B05D40B8D592ADA77495 /* GitHubAuthModels.swift in Sources */,
+				A7F636193DC5DA7BB70B9488 /* GitHubAuthService.swift in Sources */,
+				00326FE7C92A0FC1EF05C359 /* GitHubAuthView.swift in Sources */,
+				82C6C3475ABDE5040881CD2C /* GitHubFile.swift in Sources */,
+				66F4387C36E8D707EF594185 /* GitHubRepository.swift in Sources */,
+				5DFA4A289E0AE8CD3D42F9E3 /* GitHubService.swift in Sources */,
+				3D23A2AF255947AA19EA5918 /* GitHubSettingsView.swift in Sources */,
+				B55061E5A498BFF712AA1725 /* KeychainHelper.swift in Sources */,
+				867B7AB07680E926E250D9D9 /* LocalFilesSection.swift in Sources */,
+				115D8C579B57FAEEB03B08E7 /* MarkdownEditorView.swift in Sources */,
+				9BCF8C03A8E06A9C2639F098 /* MarkdownFormat.swift in Sources */,
+				62A909026CEB008D5D6F72E0 /* MarkdownPreviewView.swift in Sources */,
+				A2415B89559721AA36361831 /* MarkdownService.swift in Sources */,
+				6EC31F6F9848783DECCE8EE9 /* RepositoryListView.swift in Sources */,
+				3BB192123A77060DD296CED1 /* SettingsView.swift in Sources */,
+				9C1A6756942E198D083AEE5A /* SidebarView.swift in Sources */,
+				4C41D8AF9C25D062C5B9976A /* SplitEditorView.swift in Sources */,
+				E33A1511EAF9912FAFD0FE99 /* TextEditorApp.swift in Sources */,
+				E42BBA55365B339A34AE2344 /* WelcomeView.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		4479BFCA52EC63A8BABA855E /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				2B6A6D0623CF0E35674D20B0 /* TextEditorTests.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		99C6AF990242713486B00743 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				A011C90D49894A1C658B35BE /* AttributedStringBuilder.swift in Sources */,
+				0F3876A5F400A68088B39138 /* CommitSheetView.swift in Sources */,
+				310406D488ADABC27187DB20 /* ContentView.swift in Sources */,
+				31E642829A09DAE4E911A1C6 /* Document.swift in Sources */,
+				4833238D8559EBF27CABE20C /* DocumentService.swift in Sources */,
+				59D6C20A4864CB6CE8229652 /* DocumentTabsView.swift in Sources */,
+				2608BC93B446D21752BB2B39 /* EditorContainerView.swift in Sources */,
+				60BDBFE2DF233B337F5D67D6 /* EditorSettings.swift in Sources */,
+				C260268E176163A92E50AA1A /* EditorToolbar.swift in Sources */,
+				1011A0A12BC6DBDE4569E802 /* FileTreeView.swift in Sources */,
+				E453EF1EAECED7971778BC6F /* GitHubAuthModels.swift in Sources */,
+				7B0B9D285D49E79CEE6CB422 /* GitHubAuthService.swift in Sources */,
+				91C1EC17AC56D73C0EF2EA90 /* GitHubAuthView.swift in Sources */,
+				15AE1DF5270097601DABFB06 /* GitHubFile.swift in Sources */,
+				E110C15B59E9368777FC56FC /* GitHubRepository.swift in Sources */,
+				D382FC3D7A2ED2ACC4836C22 /* GitHubService.swift in Sources */,
+				F4C83D5A352E5BDD2A9A2C19 /* GitHubSettingsView.swift in Sources */,
+				C084AA8F23A28A945D2EEB53 /* KeychainHelper.swift in Sources */,
+				F8FB3361D237FA42FB15613E /* LocalFilesSection.swift in Sources */,
+				7E846219F4494485705AEAB8 /* MarkdownEditorView.swift in Sources */,
+				56A2B872707A87913585916E /* MarkdownFormat.swift in Sources */,
+				7CEAB4F93EC8176A23271082 /* MarkdownPreviewView.swift in Sources */,
+				1CBFF6E41B478B3F4B47152D /* MarkdownService.swift in Sources */,
+				A65B435DE1D025AD9E4913DA /* RepositoryListView.swift in Sources */,
+				080A0CA3FC881720303BC3CB /* SettingsView.swift in Sources */,
+				4D530B8B49C71FDE2DBD5CDE /* SidebarView.swift in Sources */,
+				5338B0ECCDF73DBBF049FC7F /* SplitEditorView.swift in Sources */,
+				660C0E091BE8E4F30001BB55 /* TextEditorApp.swift in Sources */,
+				D37BD08B2AE8A868FBD005C8 /* WelcomeView.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		B85E35AB2B5F0A3B68A1A211 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				C38AFF55E6CED632D41897F2 /* TextEditorTests.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin PBXTargetDependency section */
+		2D557CDC48A0C7E094D5CA16 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = FAEDAD1B13B21B9BF2E76F5B /* TextEditor_iOS */;
+			targetProxy = 4F66CF950965C832048AD903 /* PBXContainerItemProxy */;
+		};
+		901027E1DD78F50C790A34C4 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = 3A6C787D96AD46C328556FEF /* TextEditor_macOS */;
+			targetProxy = 5E4D6BC18B3784C2A4A88A69 /* PBXContainerItemProxy */;
+		};
+/* End PBXTargetDependency section */
+
+/* Begin XCBuildConfiguration section */
+		1F5817E0164BA35E9E1450FA /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_TESTABILITY = YES;
+				ENABLE_USER_SCRIPT_SANDBOXING = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_DYNAMIC_NO_PIC = NO;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				GCC_PREPROCESSOR_DEFINITIONS = (
+					"$(inherited)",
+					"DEBUG=1",
+				);
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 26.0;
+				MACOSX_DEPLOYMENT_TARGET = 26.0;
+				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
+				MTL_FAST_MATH = YES;
+				ONLY_ACTIVE_ARCH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+				SWIFT_STRICT_CONCURRENCY = complete;
+				SWIFT_VERSION = 6.0;
+			};
+			name = Debug;
+		};
+		2964FED7DB0A0312E42D0E42 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				COMBINE_HIDPI_IMAGES = YES;
+				GENERATE_INFOPLIST_FILE = YES;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+					"@loader_path/../Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.rvb071.texteditor.tests;
+				SDKROOT = macosx;
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/TextEditor_macOS.app/Contents/MacOS/TextEditor_macOS";
+			};
+			name = Debug;
+		};
+		304A426081C5FD744153108C /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_IDENTITY = "iPhone Developer";
+				CURRENT_PROJECT_VERSION = 1;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_KEY_CFBundleDisplayName = TextEditor;
+				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.productivity";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				MARKETING_VERSION = 1.0.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.rvb071.texteditor;
+				PRODUCT_NAME = TextEditor;
+				SDKROOT = iphoneos;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_OPTIMIZATION_LEVEL = "-O";
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Release;
+		};
+		30F2B6E2953EA9C6ED6EAAF6 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				ENABLE_NS_ASSERTIONS = NO;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_USER_SCRIPT_SANDBOXING = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 26.0;
+				MACOSX_DEPLOYMENT_TARGET = 26.0;
+				MTL_ENABLE_DEBUG_INFO = NO;
+				MTL_FAST_MATH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_COMPILATION_MODE = wholemodule;
+				SWIFT_OPTIMIZATION_LEVEL = "-O";
+				SWIFT_STRICT_CONCURRENCY = complete;
+				SWIFT_VERSION = 6.0;
+			};
+			name = Release;
+		};
+		372414EF579E26FAF98ED651 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				COMBINE_HIDPI_IMAGES = YES;
+				CURRENT_PROJECT_VERSION = 1;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_KEY_CFBundleDisplayName = TextEditor;
+				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.productivity";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+				);
+				MARKETING_VERSION = 1.0.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.rvb071.texteditor;
+				PRODUCT_NAME = TextEditor;
+				SDKROOT = macosx;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_OPTIMIZATION_LEVEL = "-O";
+			};
+			name = Release;
+		};
+		39CBAC64138AD8E67940657B /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				GENERATE_INFOPLIST_FILE = YES;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@loader_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.rvb071.texteditor.tests;
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/TextEditor_iOS.app/TextEditor_iOS";
+			};
+			name = Debug;
+		};
+		75AC921B9F4F51859846B6D2 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				COMBINE_HIDPI_IMAGES = YES;
+				GENERATE_INFOPLIST_FILE = YES;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+					"@loader_path/../Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.rvb071.texteditor.tests;
+				SDKROOT = macosx;
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/TextEditor_macOS.app/Contents/MacOS/TextEditor_macOS";
+			};
+			name = Release;
+		};
+		8142323055A8F279C02D9389 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_IDENTITY = "iPhone Developer";
+				CURRENT_PROJECT_VERSION = 1;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_KEY_CFBundleDisplayName = TextEditor;
+				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.productivity";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				MARKETING_VERSION = 1.0.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.rvb071.texteditor;
+				PRODUCT_NAME = TextEditor;
+				SDKROOT = iphoneos;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Debug;
+		};
+		CC943F701CDCB39AD15D9DA0 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				COMBINE_HIDPI_IMAGES = YES;
+				CURRENT_PROJECT_VERSION = 1;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_KEY_CFBundleDisplayName = TextEditor;
+				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.productivity";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+				);
+				MARKETING_VERSION = 1.0.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.rvb071.texteditor;
+				PRODUCT_NAME = TextEditor;
+				SDKROOT = macosx;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+			};
+			name = Debug;
+		};
+		D53951662C578F3A5151CC22 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				GENERATE_INFOPLIST_FILE = YES;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@loader_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.rvb071.texteditor.tests;
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/TextEditor_iOS.app/TextEditor_iOS";
+			};
+			name = Release;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		2ABD07E395E563129144F8B3 /* Build configuration list for PBXNativeTarget "TextEditorTests_iOS" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				39CBAC64138AD8E67940657B /* Debug */,
+				D53951662C578F3A5151CC22 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		6FE7B564B7C8B2C188D06833 /* Build configuration list for PBXProject "TextEditor" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				1F5817E0164BA35E9E1450FA /* Debug */,
+				30F2B6E2953EA9C6ED6EAAF6 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		B78552D2561B18208B3ED5EE /* Build configuration list for PBXNativeTarget "TextEditorTests_macOS" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				2964FED7DB0A0312E42D0E42 /* Debug */,
+				75AC921B9F4F51859846B6D2 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		F25524C8678075EF27F7E0CA /* Build configuration list for PBXNativeTarget "TextEditor_iOS" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				8142323055A8F279C02D9389 /* Debug */,
+				304A426081C5FD744153108C /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		F4A3E1537D5C76C44E075BB9 /* Build configuration list for PBXNativeTarget "TextEditor_macOS" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				CC943F701CDCB39AD15D9DA0 /* Debug */,
+				372414EF579E26FAF98ED651 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+/* End XCConfigurationList section */
+
+/* Begin XCRemoteSwiftPackageReference section */
+		C842F826C50B60235D9A5B5C /* XCRemoteSwiftPackageReference "swift-markdown" */ = {
+			isa = XCRemoteSwiftPackageReference;
+			repositoryURL = "https://github.com/swiftlang/swift-markdown.git";
+			requirement = {
+				kind = upToNextMajorVersion;
+				minimumVersion = 0.5.0;
+			};
+		};
+/* End XCRemoteSwiftPackageReference section */
+
+/* Begin XCSwiftPackageProductDependency section */
+		087B16F7F1D9B633FC4C800A /* Markdown */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = C842F826C50B60235D9A5B5C /* XCRemoteSwiftPackageReference "swift-markdown" */;
+			productName = Markdown;
+		};
+		560D87D7989E85383B969DF8 /* Markdown */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = C842F826C50B60235D9A5B5C /* XCRemoteSwiftPackageReference "swift-markdown" */;
+			productName = Markdown;
+		};
+/* End XCSwiftPackageProductDependency section */
+	};
+	rootObject = 4C5901A69A3B54402B0C5A20 /* Project object */;
+}
