@@ -19,7 +19,7 @@ struct DocumentTabsView: View {
                         }
                         .glassEffect(
                             doc.id == documentService.activeDocumentId
-                                ? .regular.tint(.accentColor)
+                                ? .regular.tint(Color.accentColor)
                                 : .regular
                         )
                         .glassEffectID(doc.id.uuidString, in: tabNamespace)

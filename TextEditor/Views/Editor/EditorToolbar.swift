@@ -30,7 +30,7 @@ struct EditorToolbar: View {
                 }
                 .glassEffect(
                     settings.showPreview
-                        ? .regular.tint(.accentColor).interactive()
+                        ? .regular.tint(Color.accentColor).interactive()
                         : .regular.interactive()
                 )
                 .glassEffectID("preview-toggle", in: toolbarNamespace)
