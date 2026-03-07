@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 1024 1024">
+  <defs>
+    <linearGradient id="file-pencil" x1="318" y1="702" x2="726" y2="294" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#22C55E"/>
+      <stop offset="0.5" stop-color="#06B6D4"/>
+      <stop offset="1" stop-color="#8B5CF6"/>
+    </linearGradient>
+  </defs>
+  <g fill="none" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M280 188H600L748 336V756C748 805 709 844 660 844H280C231 844 192 805 192 756V276C192 227 231 188 280 188Z" stroke="#0F172A" stroke-width="62"/>
+    <path d="M602 190V336H748" stroke="#0F172A" stroke-width="62"/>
+    <path d="M304 374H480M304 486H440" stroke="#FB7185" stroke-width="48"/>
+    <path d="M354 692L646 400L714 468L422 760L320 794Z" fill="url(#file-pencil)" stroke="#0F172A" stroke-width="46"/>
+    <path d="M646 400L714 468" stroke="#F8FAFC" stroke-width="32"/>
+    <path d="M714 468L764 420" stroke="#F59E0B" stroke-width="46"/>
+    <path d="M520 598H618M618 598L708 526M618 598L720 684" stroke="#0F172A" stroke-width="54"/>
+  </g>
+  <circle cx="618" cy="598" r="34" fill="#0F172A"/>
+  <circle cx="708" cy="526" r="34" fill="#F59E0B"/>
+  <circle cx="720" cy="684" r="34" fill="#14B8A6"/>
+</svg>

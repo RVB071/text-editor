@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 1024 1024">
+  <defs>
+    <linearGradient id="repo-tab" x1="242" y1="706" x2="774" y2="294" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#22C55E"/>
+      <stop offset="0.45" stop-color="#06B6D4"/>
+      <stop offset="1" stop-color="#F43F5E"/>
+    </linearGradient>
+  </defs>
+  <g fill="none" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M220 312C220 264 259 224 307 224H510L612 312H716C764 312 804 352 804 400V712C804 760 764 800 716 800H307C259 800 220 760 220 712V312Z" stroke="#0F172A" stroke-width="60"/>
+    <path d="M514 224V312H612" stroke="#0F172A" stroke-width="60"/>
+    <path d="M338 520H508M508 520L610 430M508 520L624 618" stroke="url(#repo-tab)" stroke-width="58"/>
+    <path d="M332 636H460" stroke="#F59E0B" stroke-width="44"/>
+    <path d="M662 372L680 424L732 442L680 460L662 512L644 460L592 442L644 424Z" fill="#A855F7"/>
+  </g>
+  <circle cx="338" cy="520" r="34" fill="#0F172A"/>
+  <circle cx="508" cy="520" r="34" fill="#0F172A"/>
+  <circle cx="610" cy="430" r="34" fill="#22C55E"/>
+  <circle cx="624" cy="618" r="34" fill="#F43F5E"/>
+</svg>

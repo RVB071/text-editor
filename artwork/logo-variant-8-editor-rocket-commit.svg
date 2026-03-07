@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 1024 1024">
+  <defs>
+    <linearGradient id="rocket-body" x1="398" y1="748" x2="720" y2="376" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#F97316"/>
+      <stop offset="0.5" stop-color="#EC4899"/>
+      <stop offset="1" stop-color="#8B5CF6"/>
+    </linearGradient>
+  </defs>
+  <g fill="none" stroke-linecap="round" stroke-linejoin="round">
+    <rect x="198" y="198" width="628" height="628" rx="110" stroke="#0F172A" stroke-width="60"/>
+    <path d="M320 334H520M320 430H458" stroke="#22C55E" stroke-width="44"/>
+    <path d="M654 398C744 468 778 562 756 658C708 710 622 746 518 756C516 650 552 564 654 398Z" fill="url(#rocket-body)" stroke="#0F172A" stroke-width="48"/>
+    <path d="M544 686L470 770L578 746Z" fill="#F59E0B" stroke="#0F172A" stroke-width="40"/>
+    <path d="M616 720L682 782L704 704Z" fill="#38BDF8" stroke="#0F172A" stroke-width="40"/>
+    <circle cx="652" cy="580" r="42" fill="#F8FAFC" stroke="#0F172A" stroke-width="28"/>
+    <path d="M642 444H736M736 444L804 378M736 444L804 510" stroke="#0F172A" stroke-width="50"/>
+  </g>
+  <circle cx="736" cy="446" r="32" fill="#0F172A"/>
+  <circle cx="806" cy="382" r="32" fill="#22C55E"/>
+  <circle cx="806" cy="510" r="32" fill="#38BDF8"/>
+</svg>

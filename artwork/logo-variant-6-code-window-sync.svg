@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 1024 1024">
+  <defs>
+    <linearGradient id="sync-window" x1="266" y1="282" x2="768" y2="742" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#38BDF8"/>
+      <stop offset="0.5" stop-color="#A855F7"/>
+      <stop offset="1" stop-color="#F97316"/>
+    </linearGradient>
+  </defs>
+  <g fill="none" stroke-linecap="round" stroke-linejoin="round">
+    <rect x="160" y="222" width="704" height="580" rx="96" stroke="#0F172A" stroke-width="62"/>
+    <path d="M160 342H864" stroke="#0F172A" stroke-width="62"/>
+    <circle cx="246" cy="282" r="22" fill="#FB7185"/>
+    <circle cx="308" cy="282" r="22" fill="#F59E0B"/>
+    <circle cx="370" cy="282" r="22" fill="#22C55E"/>
+    <path d="M326 510L248 580L326 650M510 510L588 580L510 650" stroke="url(#sync-window)" stroke-width="58"/>
+    <path d="M654 452V708M654 452H738M654 708H738" stroke="#14B8A6" stroke-width="56"/>
+    <path d="M430 736C496 790 590 808 676 786C748 768 808 724 846 656" stroke="#0F172A" stroke-width="46"/>
+    <path d="M786 664L848 656L830 718" stroke="#0F172A" stroke-width="46"/>
+  </g>
+</svg>
