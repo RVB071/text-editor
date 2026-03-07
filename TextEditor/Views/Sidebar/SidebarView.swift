@@ -29,11 +29,9 @@ struct SidebarView: View {
                         ) {
                             selectedStoredRepo = repo
                         }
-                        .onTapGesture {
-                            selectedStoredRepo = repo
-                        }
                         .contextMenu {
                             Button {
+                                selectedStoredRepo = repo
                                 showRepoCustomize = true
                             } label: {
                                 Label("Customize", systemImage: "pencil")
@@ -47,11 +45,6 @@ struct SidebarView: View {
                                 }
                             } label: {
                                 Label("Remove", systemImage: "trash")
-                            }
-                        }
-                        .sheet(isPresented: $showRepoCustomize) {
-                            if let repo = selectedStoredRepo {
-                                RepoCustomizeView(repository: repo)
                             }
                         }
                     }
@@ -81,29 +74,12 @@ struct SidebarView: View {
                         if isLoadingTree {
                             ProgressView()
                                 .frame(maxWidth: .infinity)
+                        } else if fileTree.isEmpty {
+                            Text("No files found")
+                                .foregroundStyle(.secondary)
                         } else {
                             FileTreeView(files: fileTree) { file in
-                                Task {
-                                    let githubRepo = GitHubRepository(
-                                        id: storedRepo.repoId,
-                                        name: storedRepo.name,
-                                        fullName: storedRepo.fullName,
-                                        owner: GitHubRepository.GitHubOwner(login: storedRepo.owner, avatarUrl: storedRepo.ownerAvatarUrl),
-                                        isPrivate: storedRepo.isPrivate,
-                                        defaultBranch: storedRepo.defaultBranch,
-                                        description: storedRepo.repoDescription,
-                                        htmlUrl: storedRepo.htmlUrl
-                                    )
-                                    do {
-                                        try await documentService.openGitHubFile(
-                                            repo: githubRepo,
-                                            file: file,
-                                            gitHubService: gitHubService
-                                        )
-                                    } catch {
-                                        documentService.errorMessage = error.localizedDescription
-                                    }
-                                }
+                                openFile(file, in: storedRepo)
                             }
                         }
                     }
@@ -127,6 +103,11 @@ struct SidebarView: View {
         }
         .sheet(isPresented: $showRepoPicker) {
             RepoPickerView()
+        }
+        .sheet(isPresented: $showRepoCustomize) {
+            if let repo = selectedStoredRepo {
+                RepoCustomizeView(repository: repo)
+            }
         }
         .onChange(of: selectedStoredRepo) {
             Task { await loadFileTree() }
@@ -169,6 +150,32 @@ struct SidebarView: View {
             }
         }
         #endif
+    }
+
+    // MARK: - Actions
+
+    private func openFile(_ file: GitHubFile, in storedRepo: StoredRepository) {
+        Task {
+            let githubRepo = GitHubRepository(
+                id: storedRepo.repoId,
+                name: storedRepo.name,
+                fullName: storedRepo.fullName,
+                owner: GitHubRepository.GitHubOwner(login: storedRepo.owner, avatarUrl: storedRepo.ownerAvatarUrl),
+                isPrivate: storedRepo.isPrivate,
+                defaultBranch: storedRepo.defaultBranch,
+                description: storedRepo.repoDescription,
+                htmlUrl: storedRepo.htmlUrl
+            )
+            do {
+                try await documentService.openGitHubFile(
+                    repo: githubRepo,
+                    file: file,
+                    gitHubService: gitHubService
+                )
+            } catch {
+                documentService.errorMessage = error.localizedDescription
+            }
+        }
     }
 
     private func loadFileTree() async {

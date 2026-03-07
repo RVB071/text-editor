@@ -8,6 +8,10 @@ struct ContentView: View {
     @State private var showAuthSheet = false
     @State private var showFileImporter = false
 
+    #if os(iOS)
+    @Environment(\.horizontalSizeClass) private var sizeClass
+    #endif
+
     var body: some View {
         NavigationSplitView(columnVisibility: $columnVisibility) {
             SidebarView(showAuthSheet: $showAuthSheet)
@@ -34,6 +38,14 @@ struct ContentView: View {
             _ = await authService.restoreSession()
         }
         .preferredColorScheme(settings.colorScheme)
+        // Auto-navigate to editor when a document opens (critical for iPhone)
+        .onChange(of: documentService.activeDocumentId) {
+            #if os(iOS)
+            if documentService.activeDocumentId != nil, sizeClass == .compact {
+                columnVisibility = .detailOnly
+            }
+            #endif
+        }
         #if os(iOS)
         .onKeyPress(.init("n"), phases: .down) { _ in
             documentService.createNewDocument()

@@ -21,7 +21,9 @@ struct FileTreeView: View {
                 } label: {
                     Label(file.name, systemImage: file.iconName)
                         .foregroundStyle(file.isTextFile ? .primary : .secondary)
+                        .frame(maxWidth: .infinity, alignment: .leading)
                 }
+                .contentShape(Rectangle())
                 .disabled(!file.isTextFile)
                 .buttonStyle(.plain)
             }
