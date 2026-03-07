@@ -33,6 +33,7 @@ struct ContentView: View {
         .task {
             _ = await authService.restoreSession()
         }
+        .preferredColorScheme(settings.colorScheme)
         #if os(iOS)
         .onKeyPress(.init("n"), phases: .down) { _ in
             documentService.createNewDocument()

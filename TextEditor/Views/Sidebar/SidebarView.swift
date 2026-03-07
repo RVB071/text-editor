@@ -13,6 +13,7 @@ struct SidebarView: View {
     @State private var searchText = ""
     @State private var showRepoPicker = false
     @State private var showRepoCustomize = false
+    @State private var showSettings = false
 
     var body: some View {
         List {
@@ -66,22 +67,10 @@ struct SidebarView: View {
                     HStack {
                         Text("Repositories")
                         Spacer()
-                        Menu {
-                            Button {
-                                showRepoPicker = true
-                            } label: {
-                                Label("Add Repository", systemImage: "plus")
-                            }
-
-                            Button {
-                                Task {
-                                    try? await authService.fetchAndAddRepositories()
-                                }
-                            } label: {
-                                Label("Sync All from GitHub", systemImage: "arrow.triangle.2.circlepath")
-                            }
+                        Button {
+                            showRepoPicker = true
                         } label: {
-                            Image(systemName: "ellipsis.circle")
+                            Image(systemName: "plus.circle")
                         }
                     }
                 }
@@ -137,6 +126,28 @@ struct SidebarView: View {
         .onChange(of: selectedStoredRepo) {
             Task { await loadFileTree() }
         }
+        #if os(iOS)
+        .sheet(isPresented: $showSettings) {
+            NavigationStack {
+                SettingsView()
+                    .navigationTitle("Settings")
+                    .toolbar {
+                        ToolbarItem(placement: .confirmationAction) {
+                            Button("Done") { showSettings = false }
+                        }
+                    }
+            }
+        }
+        .toolbar {
+            ToolbarItem(placement: .topBarTrailing) {
+                Button {
+                    showSettings = true
+                } label: {
+                    Image(systemName: "gearshape")
+                }
+            }
+        }
+        #endif
     }
 
     private func loadFileTree() async {

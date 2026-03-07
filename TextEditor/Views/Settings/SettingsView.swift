@@ -5,6 +5,15 @@ struct SettingsView: View {
 
     var body: some View {
         Form {
+            Section("Appearance") {
+                Picker("Theme", selection: Bindable(settings).appearanceModeRaw) {
+                    ForEach(AppearanceMode.allCases) { mode in
+                        Text(mode.displayName).tag(mode.rawValue)
+                    }
+                }
+                .pickerStyle(.segmented)
+            }
+
             Section("Editor") {
                 Picker("Font", selection: Bindable(settings).fontFamily) {
                     Text("SF Mono").tag("SF Mono")

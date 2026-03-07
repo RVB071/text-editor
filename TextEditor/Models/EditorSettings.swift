@@ -1,5 +1,29 @@
 import SwiftUI
 
+enum AppearanceMode: String, CaseIterable, Identifiable {
+    case system
+    case light
+    case dark
+
+    var id: String { rawValue }
+
+    var displayName: String {
+        switch self {
+        case .system: "System"
+        case .light: "Light"
+        case .dark: "Dark"
+        }
+    }
+
+    var colorScheme: ColorScheme? {
+        switch self {
+        case .system: nil
+        case .light: .light
+        case .dark: .dark
+        }
+    }
+}
+
 @MainActor @Observable
 class EditorSettings {
     @ObservationIgnored @AppStorage("editorFontSize") var fontSize: Double = 15
@@ -8,6 +32,16 @@ class EditorSettings {
     @ObservationIgnored @AppStorage("wordWrap") var wordWrap: Bool = true
     @ObservationIgnored @AppStorage("showPreview") var showPreview: Bool = true
     @ObservationIgnored @AppStorage("tabSize") var tabSize: Int = 4
+    @ObservationIgnored @AppStorage("appearanceMode") var appearanceModeRaw: String = AppearanceMode.system.rawValue
+
+    var appearanceMode: AppearanceMode {
+        get { AppearanceMode(rawValue: appearanceModeRaw) ?? .system }
+        set { appearanceModeRaw = newValue.rawValue }
+    }
+
+    var colorScheme: ColorScheme? {
+        appearanceMode.colorScheme
+    }
 
     var editorFont: Font {
         .system(size: fontSize, design: .monospaced)

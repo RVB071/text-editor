@@ -54,6 +54,14 @@ class GitHubAuthService {
         saveRepositories()
     }
 
+    func removeRepositoryByRepoId(_ repoId: Int) {
+        storedRepositories.removeAll { $0.repoId == repoId }
+        for (index, _) in storedRepositories.enumerated() {
+            storedRepositories[index].sortOrder = index
+        }
+        saveRepositories()
+    }
+
     func updateRepository(_ repository: StoredRepository) {
         if let index = storedRepositories.firstIndex(where: { $0.id == repository.id }) {
             storedRepositories[index] = repository
@@ -70,23 +78,14 @@ class GitHubAuthService {
         saveRepositories()
     }
 
-    func fetchAndAddRepositories() async throws -> [GitHubRepository] {
+    func fetchAvailableRepositories() async throws -> [GitHubRepository] {
         let url = URL(string: "https://api.github.com/user/repos?per_page=100&sort=updated&type=all")!
         var request = URLRequest(url: url)
         request.setValue("Bearer \(try getToken())", forHTTPHeaderField: "Authorization")
         request.setValue("application/vnd.github+json", forHTTPHeaderField: "Accept")
         request.setValue("2022-11-28", forHTTPHeaderField: "X-GitHub-Api-Version")
-
         let (data, _) = try await URLSession.shared.data(for: request)
         let repos = try JSONDecoder().decode([GitHubRepository].self, from: data)
-        
-        // Auto-add any new repos
-        for repo in repos {
-            if !storedRepositories.contains(where: { $0.repoId == repo.id }) {
-                addRepository(repo)
-            }
-        }
-        
         return repos
     }
 
