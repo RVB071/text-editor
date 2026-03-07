@@ -60,18 +60,21 @@ struct CommitSheetView: View {
     private func commit() async {
         isCommitting = true
         errorMessage = nil
-
         do {
             try await documentService.saveGitHubDocument(
                 id: document.id,
                 gitHubService: gitHubService,
                 message: message.trimmingCharacters(in: .whitespaces)
             )
+            if case .gitHub(let repo, _, _) = document.source {
+                documentService.showSuccess("Pushed to \(repo.fullName)")
+            }
+            // Notify sidebar to refresh file tree
+            NotificationCenter.default.post(name: .fileTreeNeedsRefresh, object: nil)
             dismiss()
         } catch {
             errorMessage = error.localizedDescription
         }
-
         isCommitting = false
     }
 }

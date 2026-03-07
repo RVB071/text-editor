@@ -6,6 +6,12 @@ class DocumentService {
     private(set) var openDocuments: [Document] = []
     var activeDocumentId: UUID?
 
+    // Loading & feedback state
+    private(set) var isLoadingFile = false
+    private(set) var loadingFileName: String?
+    var errorMessage: String?
+    var successMessage: String?
+
     var activeDocument: Document? {
         get { openDocuments.first { $0.id == activeDocumentId } }
         set {
@@ -40,6 +46,7 @@ class DocumentService {
     }
 
     func openGitHubFile(repo: GitHubRepository, file: GitHubFile, gitHubService: GitHubService) async throws {
+        // Already open? Just activate
         if let existing = openDocuments.first(where: {
             if case .gitHub(let r, let p, _) = $0.source {
                 return r.id == repo.id && p == file.path
@@ -48,6 +55,13 @@ class DocumentService {
         }) {
             activeDocumentId = existing.id
             return
+        }
+
+        isLoadingFile = true
+        loadingFileName = file.name
+        defer {
+            isLoadingFile = false
+            loadingFileName = nil
         }
 
         let (content, sha) = try await gitHubService.getFileContent(repo: repo, path: file.path)
@@ -135,6 +149,18 @@ class DocumentService {
         openDocuments[idx].source = .gitHub(repo: repo, path: path, sha: newSHA)
         openDocuments[idx].isModified = false
         openDocuments[idx].lastSavedAt = Date()
+    }
+
+    // MARK: - Feedback Helpers
+
+    func showSuccess(_ message: String) {
+        successMessage = message
+        Task { @MainActor in
+            try? await Task.sleep(for: .seconds(3))
+            if successMessage == message {
+                successMessage = nil
+            }
+        }
     }
 
     // MARK: - Binding Helper

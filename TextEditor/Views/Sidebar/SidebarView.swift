@@ -14,6 +14,7 @@ struct SidebarView: View {
     @State private var showRepoPicker = false
     @State private var showRepoCustomize = false
     @State private var showSettings = false
+    @State private var fileTreeError: String?
 
     var body: some View {
         List {
@@ -93,11 +94,15 @@ struct SidebarView: View {
                                         description: storedRepo.repoDescription,
                                         htmlUrl: storedRepo.htmlUrl
                                     )
-                                    try? await documentService.openGitHubFile(
-                                        repo: githubRepo,
-                                        file: file,
-                                        gitHubService: gitHubService
-                                    )
+                                    do {
+                                        try await documentService.openGitHubFile(
+                                            repo: githubRepo,
+                                            file: file,
+                                            gitHubService: gitHubService
+                                        )
+                                    } catch {
+                                        documentService.errorMessage = error.localizedDescription
+                                    }
                                 }
                             }
                         }
@@ -124,6 +129,22 @@ struct SidebarView: View {
             RepoPickerView()
         }
         .onChange(of: selectedStoredRepo) {
+            Task { await loadFileTree() }
+        }
+        .alert("Failed to Load File Tree", isPresented: .init(
+            get: { fileTreeError != nil },
+            set: { if !$0 { fileTreeError = nil } }
+        )) {
+            Button("Retry") {
+                Task { await loadFileTree() }
+            }
+            Button("OK", role: .cancel) {}
+        } message: {
+            if let error = fileTreeError {
+                Text(error)
+            }
+        }
+        .onReceive(NotificationCenter.default.publisher(for: .fileTreeNeedsRefresh)) { _ in
             Task { await loadFileTree() }
         }
         #if os(iOS)
@@ -173,6 +194,7 @@ struct SidebarView: View {
             fileTree = try await gitHubService.getFileTree(repo: githubRepo)
         } catch {
             fileTree = []
+            fileTreeError = error.localizedDescription
         }
     }
 

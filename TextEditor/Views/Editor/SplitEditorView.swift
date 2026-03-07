@@ -18,6 +18,11 @@ struct SplitEditorView: View {
         .sheet(isPresented: $showCommitSheet) {
             CommitSheetView(document: document)
         }
+        .onReceive(NotificationCenter.default.publisher(for: .showCommitSheet)) { _ in
+            if document.isGitHub && document.isModified {
+                showCommitSheet = true
+            }
+        }
     }
 
     @ViewBuilder

@@ -139,11 +139,12 @@ struct TextEditorApp: App {
     private func saveActiveDocument() {
         guard let id = documentService.activeDocumentId,
               let doc = documentService.activeDocument else { return }
-
         if doc.isLocal {
             try? documentService.saveLocalDocument(id: id)
+        } else if doc.isGitHub {
+            // Post notification so SplitEditorView can show the commit sheet
+            NotificationCenter.default.post(name: .showCommitSheet, object: nil)
         }
-        // GitHub saves require commit sheet — handled by the UI
     }
     #endif
 }
