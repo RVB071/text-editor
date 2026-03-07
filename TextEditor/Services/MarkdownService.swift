@@ -9,8 +9,8 @@ class MarkdownService {
     func highlightForEditor(_ source: String) -> AttributedString {
         let document = Markdown.Document(parsing: source)
         var visitor = EditorHighlightVisitor(source: source)
-        let result = visitor.visit(document)
-        return result
+        visitor.visit(document)
+        return visitor.result
     }
 
     /// Produces a rich rendered `AttributedString` for the preview pane.

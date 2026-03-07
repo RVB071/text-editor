@@ -23,6 +23,7 @@ struct FileTreeView: View {
                         .foregroundStyle(file.isTextFile ? .primary : .secondary)
                 }
                 .disabled(!file.isTextFile)
+                .buttonStyle(.plain)
             }
         }
     }

@@ -3,194 +3,177 @@ import Markdown
 
 // MARK: - Editor Highlight Visitor
 
-/// Walks the markdown AST and produces an AttributedString that preserves ALL source characters
-/// (including syntax markers) with colored syntax highlighting for the editor.
+/// Walks the markdown AST and applies syntax-highlighting attributes to the FULL source string
+/// by range, preserving ALL original characters (including inter-block whitespace).
 struct EditorHighlightVisitor: MarkupVisitor {
-    typealias Result = AttributedString
+    typealias Result = Void
 
     private let source: String
+    private let sourceLines: [String]
+    private var attributed: AttributedString
+
+    /// The highlighted result. Read after calling `visit()`.
+    var result: AttributedString { attributed }
 
     init(source: String) {
         self.source = source
+        self.sourceLines = source.components(separatedBy: "\n")
+
+        // Start with the full source as a plain monospaced AttributedString
+        var base = AttributedString(source)
+        base.font = .system(.body, design: .monospaced)
+        base.foregroundColor = .primary
+        self.attributed = base
     }
 
     // MARK: - Default
 
-    mutating func defaultVisit(_ markup: Markup) -> AttributedString {
-        var result = AttributedString()
+    mutating func defaultVisit(_ markup: Markup) -> Void {
         for child in markup.children {
-            result.append(visit(child))
+            visit(child)
         }
-        return result
     }
 
     // MARK: - Document
 
-    mutating func visitDocument(_ document: Markdown.Document) -> AttributedString {
+    mutating func visitDocument(_ document: Markdown.Document) -> Void {
         defaultVisit(document)
     }
 
     // MARK: - Block Elements
 
-    mutating func visitHeading(_ heading: Heading) -> AttributedString {
-        guard let range = heading.range else { return defaultVisit(heading) }
-        let text = sourceText(for: range)
-        var attr = AttributedString(text)
-        attr.foregroundColor = .blue
-        attr.font = .system(.body, design: .monospaced, weight: .bold)
-        return attr
-    }
-
-    mutating func visitParagraph(_ paragraph: Paragraph) -> AttributedString {
-        var result = AttributedString()
-        for child in paragraph.children {
-            result.append(visit(child))
+    mutating func visitHeading(_ heading: Heading) -> Void {
+        if let range = attributedRange(for: heading.range) {
+            attributed[range].foregroundColor = .blue
+            attributed[range].font = .system(.body, design: .monospaced, weight: .bold)
         }
-        return result
     }
 
-    mutating func visitBlockQuote(_ blockQuote: BlockQuote) -> AttributedString {
-        guard let range = blockQuote.range else { return defaultVisit(blockQuote) }
-        let text = sourceText(for: range)
-        var attr = AttributedString(text)
-        attr.foregroundColor = .secondary
-        attr.font = .system(.body, design: .monospaced).italic()
-        return attr
+    mutating func visitParagraph(_ paragraph: Paragraph) -> Void {
+        // Visit children for inline styling (bold, italic, code, links)
+        defaultVisit(paragraph)
     }
 
-    mutating func visitCodeBlock(_ codeBlock: CodeBlock) -> AttributedString {
-        guard let range = codeBlock.range else { return defaultVisit(codeBlock) }
-        let text = sourceText(for: range)
-        var attr = AttributedString(text)
-        attr.foregroundColor = .orange
-        attr.font = .system(.body, design: .monospaced)
-        #if os(macOS)
-        attr.backgroundColor = Color(nsColor: .controlBackgroundColor)
-        #else
-        attr.backgroundColor = Color(uiColor: .secondarySystemBackground)
-        #endif
-        return attr
-    }
-
-    mutating func visitThematicBreak(_ thematicBreak: ThematicBreak) -> AttributedString {
-        guard let range = thematicBreak.range else {
-            return AttributedString("---\n")
+    mutating func visitBlockQuote(_ blockQuote: BlockQuote) -> Void {
+        if let range = attributedRange(for: blockQuote.range) {
+            attributed[range].foregroundColor = .secondary
+            attributed[range].font = .system(.body, design: .monospaced).italic()
         }
-        let text = sourceText(for: range)
-        var attr = AttributedString(text)
-        attr.foregroundColor = .secondary
-        return attr
     }
 
-    mutating func visitOrderedList(_ orderedList: OrderedList) -> AttributedString {
-        guard let range = orderedList.range else { return defaultVisit(orderedList) }
-        let text = sourceText(for: range)
-        var attr = AttributedString(text)
-        attr.foregroundColor = .primary
-        return attr
+    mutating func visitCodeBlock(_ codeBlock: CodeBlock) -> Void {
+        if let range = attributedRange(for: codeBlock.range) {
+            attributed[range].foregroundColor = .orange
+            attributed[range].font = .system(.body, design: .monospaced)
+            #if os(macOS)
+            attributed[range].backgroundColor = Color(nsColor: .controlBackgroundColor)
+            #else
+            attributed[range].backgroundColor = Color(uiColor: .secondarySystemBackground)
+            #endif
+        }
     }
 
-    mutating func visitUnorderedList(_ unorderedList: UnorderedList) -> AttributedString {
-        guard let range = unorderedList.range else { return defaultVisit(unorderedList) }
-        let text = sourceText(for: range)
-        var attr = AttributedString(text)
-        attr.foregroundColor = .primary
-        return attr
+    mutating func visitThematicBreak(_ thematicBreak: ThematicBreak) -> Void {
+        if let range = attributedRange(for: thematicBreak.range) {
+            attributed[range].foregroundColor = .secondary
+        }
     }
 
-    mutating func visitListItem(_ listItem: ListItem) -> AttributedString {
-        guard let range = listItem.range else { return defaultVisit(listItem) }
-        let text = sourceText(for: range)
-        var attr = AttributedString(text)
-        attr.foregroundColor = .primary
-        return attr
+    mutating func visitOrderedList(_ orderedList: OrderedList) -> Void {
+        // Visit children for list item styling
+        defaultVisit(orderedList)
+    }
+
+    mutating func visitUnorderedList(_ unorderedList: UnorderedList) -> Void {
+        defaultVisit(unorderedList)
+    }
+
+    mutating func visitListItem(_ listItem: ListItem) -> Void {
+        defaultVisit(listItem)
     }
 
     // MARK: - Inline Elements
 
-    mutating func visitText(_ text: Markdown.Text) -> AttributedString {
-        AttributedString(text.string)
+    mutating func visitText(_ text: Markdown.Text) -> Void {
+        // Plain text — no special styling needed
     }
 
-    mutating func visitStrong(_ strong: Strong) -> AttributedString {
-        guard let range = strong.range else { return defaultVisit(strong) }
-        let text = sourceText(for: range)
-        var attr = AttributedString(text)
-        attr.font = .system(.body, design: .monospaced, weight: .bold)
-        return attr
+    mutating func visitStrong(_ strong: Strong) -> Void {
+        if let range = attributedRange(for: strong.range) {
+            attributed[range].font = .system(.body, design: .monospaced, weight: .bold)
+        }
     }
 
-    mutating func visitEmphasis(_ emphasis: Emphasis) -> AttributedString {
-        guard let range = emphasis.range else { return defaultVisit(emphasis) }
-        let text = sourceText(for: range)
-        var attr = AttributedString(text)
-        attr.font = .system(.body, design: .monospaced).italic()
-        return attr
+    mutating func visitEmphasis(_ emphasis: Emphasis) -> Void {
+        if let range = attributedRange(for: emphasis.range) {
+            attributed[range].font = .system(.body, design: .monospaced).italic()
+        }
     }
 
-    mutating func visitInlineCode(_ inlineCode: InlineCode) -> AttributedString {
-        let text = "`\(inlineCode.code)`"
-        var attr = AttributedString(text)
-        attr.foregroundColor = .orange
-        attr.font = .system(.body, design: .monospaced)
-        return attr
+    mutating func visitInlineCode(_ inlineCode: InlineCode) -> Void {
+        if let range = attributedRange(for: inlineCode.range) {
+            attributed[range].foregroundColor = .orange
+            attributed[range].font = .system(.body, design: .monospaced)
+        }
     }
 
-    mutating func visitLink(_ link: Markdown.Link) -> AttributedString {
-        guard let range = link.range else { return defaultVisit(link) }
-        let text = sourceText(for: range)
-        var attr = AttributedString(text)
-        attr.foregroundColor = .blue
-        return attr
+    mutating func visitLink(_ link: Markdown.Link) -> Void {
+        if let range = attributedRange(for: link.range) {
+            attributed[range].foregroundColor = .blue
+        }
     }
 
-    mutating func visitImage(_ image: Markdown.Image) -> AttributedString {
-        guard let range = image.range else { return defaultVisit(image) }
-        let text = sourceText(for: range)
-        var attr = AttributedString(text)
-        attr.foregroundColor = .blue
-        return attr
+    mutating func visitImage(_ image: Markdown.Image) -> Void {
+        if let range = attributedRange(for: image.range) {
+            attributed[range].foregroundColor = .blue
+        }
     }
 
-    mutating func visitSoftBreak(_ softBreak: SoftBreak) -> AttributedString {
-        AttributedString("\n")
+    mutating func visitSoftBreak(_ softBreak: SoftBreak) -> Void {
+        // Preserved in source — no action needed
     }
 
-    mutating func visitLineBreak(_ lineBreak: LineBreak) -> AttributedString {
-        AttributedString("\n")
+    mutating func visitLineBreak(_ lineBreak: LineBreak) -> Void {
+        // Preserved in source — no action needed
     }
 
-    // MARK: - Source Text Helper
+    // MARK: - Source Range → AttributedString Range
 
-    private func sourceText(for range: SourceRange) -> String {
-        let lines = source.components(separatedBy: "\n")
-        let startLine = range.lowerBound.line - 1
-        let endLine = range.upperBound.line - 1
+    /// Converts a swift-markdown `SourceRange` (1-based line/column) to an `AttributedString` range.
+    private func attributedRange(for sourceRange: SourceRange?) -> Range<AttributedString.Index>? {
+        guard let sourceRange else { return nil }
 
-        guard startLine >= 0, startLine < lines.count else { return "" }
-        guard endLine >= 0, endLine < lines.count else { return "" }
+        let startLine = sourceRange.lowerBound.line - 1
+        let startCol = sourceRange.lowerBound.column - 1
+        let endLine = sourceRange.upperBound.line - 1
+        let endCol = sourceRange.upperBound.column - 1
 
-        if startLine == endLine {
-            let line = lines[startLine]
-            let startIdx = line.index(line.startIndex, offsetBy: min(range.lowerBound.column - 1, line.count))
-            let endIdx = line.index(line.startIndex, offsetBy: min(range.upperBound.column - 1, line.count))
-            return String(line[startIdx..<endIdx])
+        guard startLine >= 0, startLine < sourceLines.count,
+              endLine >= 0, endLine < sourceLines.count else {
+            return nil
         }
 
-        var result = ""
-        for lineNum in startLine...endLine {
-            let line = lines[lineNum]
-            if lineNum == startLine {
-                let startIdx = line.index(line.startIndex, offsetBy: min(range.lowerBound.column - 1, line.count))
-                result += String(line[startIdx...])
-            } else if lineNum == endLine {
-                let endIdx = line.index(line.startIndex, offsetBy: min(range.upperBound.column - 1, line.count))
-                result += "\n" + String(line[..<endIdx])
-            } else {
-                result += "\n" + line
-            }
+        // Calculate the character offset from the start of the source string
+        var startOffset = 0
+        for i in 0..<startLine {
+            startOffset += sourceLines[i].count + 1 // +1 for \n
         }
-        return result
+        startOffset += min(startCol, sourceLines[startLine].count)
+
+        var endOffset = 0
+        for i in 0..<endLine {
+            endOffset += sourceLines[i].count + 1
+        }
+        endOffset += min(endCol, sourceLines[endLine].count)
+
+        guard startOffset <= endOffset, endOffset <= source.count else { return nil }
+
+        // Map character offsets to AttributedString indices
+        let attrStart = attributed.index(attributed.startIndex, offsetByCharacters: startOffset)
+        let attrEnd = attributed.index(attributed.startIndex, offsetByCharacters: endOffset)
+
+        guard attrStart < attrEnd else { return nil }
+        return attrStart..<attrEnd
     }
 }
 
