@@ -6,35 +6,106 @@ struct SidebarView: View {
     @Environment(DocumentService.self) private var documentService
 
     @Binding var showAuthSheet: Bool
-    @State private var repositories: [GitHubRepository] = []
-    @State private var selectedRepo: GitHubRepository?
+    @State private var selectedStoredRepo: StoredRepository?
     @State private var fileTree: [GitHubFile] = []
     @State private var isLoadingTree = false
     @State private var showFileImporter = false
     @State private var searchText = ""
+    @State private var showRepoPicker = false
+    @State private var showRepoCustomize = false
 
     var body: some View {
         List {
             LocalFilesSection(showFileImporter: $showFileImporter)
 
             if authService.isAuthenticated {
-                Section("GitHub Repositories") {
-                    RepositoryListView(
-                        repositories: filteredRepos,
-                        selectedRepo: $selectedRepo
-                    )
+                Section {
+                    ForEach(authService.storedRepositories) { repo in
+                        StoredRepoRow(
+                            repo: repo,
+                            isSelected: selectedStoredRepo?.id == repo.id
+                        ) {
+                            selectedStoredRepo = repo
+                        }
+                        .onTapGesture {
+                            selectedStoredRepo = repo
+                        }
+                        .contextMenu {
+                            Button {
+                                showRepoCustomize = true
+                            } label: {
+                                Label("Customize", systemImage: "pencil")
+                            }
+
+                            Button(role: .destructive) {
+                                authService.removeRepository(id: repo.id)
+                                if selectedStoredRepo?.id == repo.id {
+                                    selectedStoredRepo = nil
+                                    fileTree = []
+                                }
+                            } label: {
+                                Label("Remove", systemImage: "trash")
+                            }
+                        }
+                        .sheet(isPresented: $showRepoCustomize) {
+                            if let repo = selectedStoredRepo {
+                                RepoCustomizeView(repository: repo)
+                            }
+                        }
+                    }
+                    .onMove { source, destination in
+                        authService.reorderRepositories(from: source, to: destination)
+                    }
+
+                    Button {
+                        showRepoPicker = true
+                    } label: {
+                        Label("Add Repository", systemImage: "plus.circle")
+                    }
+                } header: {
+                    HStack {
+                        Text("Repositories")
+                        Spacer()
+                        Menu {
+                            Button {
+                                showRepoPicker = true
+                            } label: {
+                                Label("Add Repository", systemImage: "plus")
+                            }
+
+                            Button {
+                                Task {
+                                    try? await authService.fetchAndAddRepositories()
+                                }
+                            } label: {
+                                Label("Sync All from GitHub", systemImage: "arrow.triangle.2.circlepath")
+                            }
+                        } label: {
+                            Image(systemName: "ellipsis.circle")
+                        }
+                    }
                 }
 
-                if let repo = selectedRepo {
-                    Section(repo.name) {
+                if let storedRepo = selectedStoredRepo {
+                    Section(storedRepo.displayName) {
                         if isLoadingTree {
                             ProgressView()
                                 .frame(maxWidth: .infinity)
                         } else {
                             FileTreeView(files: fileTree) { file in
                                 Task {
+                                    let githubRepo = GitHubRepository(
+                                        id: storedRepo.repoId,
+                                        name: storedRepo.name,
+                                        fullName: storedRepo.fullName,
+                                        owner: GitHubRepository.GitHubOwner(login: storedRepo.owner, avatarUrl: storedRepo.ownerAvatarUrl),
+                                        isPrivate: storedRepo.isPrivate,
+                                        defaultBranch: storedRepo.defaultBranch,
+                                        description: storedRepo.repoDescription,
+                                        htmlUrl: storedRepo.htmlUrl
+                                    )
                                     try? await documentService.openGitHubFile(
-                                        repo: repo,
+                                        repo: githubRepo,
                                         file: file,
                                         gitHubService: gitHubService
                                     )
@@ -60,46 +131,35 @@ struct SidebarView: View {
         ) { result in
             handleFileImport(result)
         }
-        .task {
-            if authService.isAuthenticated { await loadRepos() }
+        .sheet(isPresented: $showRepoPicker) {
+            RepoPickerView()
         }
-        .onChange(of: authService.isAuthenticated) {
-            if authService.isAuthenticated {
-                Task { await loadRepos() }
-            } else {
-                repositories = []
-                selectedRepo = nil
-                fileTree = []
-            }
-        }
-        .onChange(of: selectedRepo) {
+        .onChange(of: selectedStoredRepo) {
             Task { await loadFileTree() }
         }
     }
 
-    private var filteredRepos: [GitHubRepository] {
-        guard !searchText.isEmpty else { return repositories }
-        return repositories.filter { $0.name.localizedCaseInsensitiveContains(searchText) }
-    }
-
-    private func loadRepos() async {
-        do {
-            repositories = try await gitHubService.listRepositories()
-        } catch {
-            repositories = []
-        }
-    }
-
     private func loadFileTree() async {
-        guard let repo = selectedRepo else {
+        guard let storedRepo = selectedStoredRepo else {
             fileTree = []
             return
         }
         isLoadingTree = true
         defer { isLoadingTree = false }
 
+        let githubRepo = GitHubRepository(
+            id: storedRepo.repoId,
+            name: storedRepo.name,
+            fullName: storedRepo.fullName,
+            owner: GitHubRepository.GitHubOwner(login: storedRepo.owner, avatarUrl: storedRepo.ownerAvatarUrl),
+            isPrivate: storedRepo.isPrivate,
+            defaultBranch: storedRepo.defaultBranch,
+            description: storedRepo.repoDescription,
+            htmlUrl: storedRepo.htmlUrl
+        )
+
         do {
-            fileTree = try await gitHubService.getFileTree(repo: repo)
+            fileTree = try await gitHubService.getFileTree(repo: githubRepo)
         } catch {
             fileTree = []
         }
@@ -112,5 +172,49 @@ struct SidebarView: View {
             defer { url.stopAccessingSecurityScopedResource() }
             try? documentService.openLocalFile(url: url)
         }
+    }
+}
+
+struct StoredRepoRow: View {
+    let repo: StoredRepository
+    let isSelected: Bool
+    let onSelect: () -> Void
+
+    var body: some View {
+        Button(action: onSelect) {
+            HStack(spacing: 10) {
+                Image(systemName: repo.iconName)
+                    .foregroundStyle(Color(hex: repo.iconColor) ?? .blue)
+                    .frame(width: 24)
+
+                VStack(alignment: .leading, spacing: 2) {
+                    Text(repo.displayName)
+                        .font(.body)
+                        .lineLimit(1)
+
+                    if repo.displayName != repo.name {
+                        Text(repo.name)
+                            .font(.caption)
+                            .foregroundStyle(.secondary)
+                            .lineLimit(1)
+                    }
+                }
+
+                Spacer()
+
+                if repo.isPrivate {
+                    Image(systemName: "lock.fill")
+                        .font(.caption)
+                        .foregroundStyle(.secondary)
+                }
+
+                if isSelected {
+                    Image(systemName: "checkmark")
+                        .font(.caption)
+                        .foregroundStyle(.tint)
+                }
+            }
+        }
+        .buttonStyle(.plain)
     }
 }

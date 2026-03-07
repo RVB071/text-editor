@@ -9,14 +9,17 @@ class GitHubAuthService {
     private(set) var currentUser: GitHubUser?
     private(set) var authMethod: AuthMethod?
     private(set) var isPolling = false
+    private(set) var storedRepositories: [StoredRepository] = []
 
     private let keychain = KeychainHelper.shared
+    private let userDefaults = UserDefaults.standard
     private let clientId = "PLACEHOLDER_CLIENT_ID"
 
     private enum Keys {
         static let authToken = "github.authToken"
         static let authMethod = "github.authMethod"
         static let userData = "github.userData"
+        static let storedRepos = "github.storedRepos"
     }
 
     func getToken() throws -> String {
@@ -24,6 +27,81 @@ class GitHubAuthService {
             throw GitHubAuthError.invalidToken
         }
         return method.token
+    }
+
+    // MARK: - Repository Management
+
+    func addRepository(_ githubRepo: GitHubRepository) {
+        // Check if already exists
+        if storedRepositories.contains(where: { $0.repoId == githubRepo.id }) {
+            return
+        }
+        
+        let newRepo = StoredRepository(
+            from: githubRepo,
+            sortOrder: storedRepositories.count
+        )
+        storedRepositories.append(newRepo)
+        saveRepositories()
+    }
+
+    func removeRepository(id: UUID) {
+        storedRepositories.removeAll { $0.id == id }
+        // Reorder
+        for (index, _) in storedRepositories.enumerated() {
+            storedRepositories[index].sortOrder = index
+        }
+        saveRepositories()
+    }
+
+    func updateRepository(_ repository: StoredRepository) {
+        if let index = storedRepositories.firstIndex(where: { $0.id == repository.id }) {
+            storedRepositories[index] = repository
+            saveRepositories()
+        }
+    }
+
+    func reorderRepositories(from source: IndexSet, to destination: Int) {
+        storedRepositories.move(fromOffsets: source, toOffset: destination)
+        // Update sort orders
+        for (index, _) in storedRepositories.enumerated() {
+            storedRepositories[index].sortOrder = index
+        }
+        saveRepositories()
+    }
+
+    func fetchAndAddRepositories() async throws -> [GitHubRepository] {
+        let url = URL(string: "https://api.github.com/user/repos?per_page=100&sort=updated&type=all")!
+        var request = URLRequest(url: url)
+        request.setValue("Bearer \(try getToken())", forHTTPHeaderField: "Authorization")
+        request.setValue("application/vnd.github+json", forHTTPHeaderField: "Accept")
+        request.setValue("2022-11-28", forHTTPHeaderField: "X-GitHub-Api-Version")
+
+        let (data, _) = try await URLSession.shared.data(for: request)
+        let repos = try JSONDecoder().decode([GitHubRepository].self, from: data)
+        
+        // Auto-add any new repos
+        for repo in repos {
+            if !storedRepositories.contains(where: { $0.repoId == repo.id }) {
+                addRepository(repo)
+            }
+        }
+        
+        return repos
+    }
+
+    private func saveRepositories() {
+        if let data = try? JSONEncoder().encode(storedRepositories) {
+            userDefaults.set(data, forKey: Keys.storedRepos)
+        }
+    }
+
+    private func loadRepositories() {
+        guard let data = userDefaults.data(forKey: Keys.storedRepos),
+              let repos = try? JSONDecoder().decode([StoredRepository].self, from: data) else {
+            return
+        }
+        storedRepositories = repos.sorted { $0.sortOrder < $1.sortOrder }
     }
 
     // MARK: - Device Flow
@@ -114,6 +192,7 @@ class GitHubAuthService {
             currentUser = user
             authMethod = method
             isAuthenticated = true
+            loadRepositories()
             return true
         } catch {
             try? keychain.delete(key: Keys.authToken)
@@ -126,9 +205,11 @@ class GitHubAuthService {
         try? keychain.delete(key: Keys.authToken)
         try? keychain.delete(key: Keys.authMethod)
         try? keychain.delete(key: Keys.userData)
+        userDefaults.removeObject(forKey: Keys.storedRepos)
         isAuthenticated = false
         currentUser = nil
         authMethod = nil
+        storedRepositories = []
     }
 
     // MARK: - Private
@@ -144,6 +225,7 @@ class GitHubAuthService {
         currentUser = user
         authMethod = method
         isAuthenticated = true
+        loadRepositories()
     }
 
     private func fetchUser(token: String) async throws -> GitHubUser {
