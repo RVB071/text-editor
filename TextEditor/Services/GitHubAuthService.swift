@@ -1,4 +1,4 @@
-import Foundation
+import SwiftUI
 #if canImport(UIKit)
 import UIKit
 #endif
@@ -13,7 +13,11 @@ class GitHubAuthService {
 
     private let keychain = KeychainHelper.shared
     private let userDefaults = UserDefaults.standard
-    private let clientId = "PLACEHOLDER_CLIENT_ID"
+    @ObservationIgnored @AppStorage("github.clientId") var clientId: String = ""
+
+    var hasClientId: Bool {
+        !clientId.trimmingCharacters(in: .whitespaces).isEmpty
+    }
 
     private enum Keys {
         static let authToken = "github.authToken"
