@@ -92,6 +92,14 @@ struct EditorHighlightVisitor: MarkupVisitor {
         defaultVisit(listItem)
     }
 
+    // MARK: - GFM Block Elements
+
+    mutating func visitTable(_ table: Markdown.Table) -> Void {
+        if let range = attributedRange(for: table.range) {
+            attributed[range].font = .system(.body, design: .monospaced)
+        }
+    }
+
     // MARK: - Inline Elements
 
     mutating func visitText(_ text: Markdown.Text) -> Void {
@@ -126,6 +134,15 @@ struct EditorHighlightVisitor: MarkupVisitor {
     mutating func visitImage(_ image: Markdown.Image) -> Void {
         if let range = attributedRange(for: image.range) {
             attributed[range].foregroundColor = .blue
+        }
+    }
+
+    // MARK: - GFM Inline Elements
+
+    mutating func visitStrikethrough(_ strikethrough: Strikethrough) -> Void {
+        if let range = attributedRange(for: strikethrough.range) {
+            attributed[range].strikethroughStyle = .single
+            attributed[range].foregroundColor = .secondary
         }
     }
 
@@ -301,8 +318,96 @@ struct PreviewRenderVisitor: MarkupVisitor {
     }
 
     mutating func visitListItem(_ listItem: ListItem) -> AttributedString {
+        // Handle task list checkboxes
+        if let checkbox = listItem.checkbox {
+            let prefix: String = checkbox == .checked ? "☑ " : "☐ "
+            var result = AttributedString(prefix)
+            result.foregroundColor = checkbox == .checked ? .green : .secondary
+            for child in listItem.children {
+                result.append(visit(child))
+            }
+            return result
+        }
+
         var result = AttributedString()
         for child in listItem.children {
+            result.append(visit(child))
+        }
+        return result
+    }
+
+    // MARK: - GFM Table Elements
+
+    mutating func visitTable(_ table: Markdown.Table) -> AttributedString {
+        var result = AttributedString()
+        for (index, child) in table.children.enumerated() {
+            result.append(visit(child))
+            if index < table.childCount - 1 {
+                result.append(AttributedString("\n"))
+            }
+        }
+        return result
+    }
+
+    mutating func visitTableHead(_ tableHead: Markdown.Table.Head) -> AttributedString {
+        var cells: [AttributedString] = []
+        for child in tableHead.children {
+            // Table.Head contains cells directly
+            cells.append(visit(child))
+        }
+
+        var row = AttributedString()
+        for (index, cell) in cells.enumerated() {
+            if index > 0 {
+                var separator = AttributedString(" │ ")
+                separator.foregroundColor = .secondary
+                row.append(separator)
+            }
+            var boldCell = cell
+            boldCell.font = .system(size: 15, weight: .bold)
+            row.append(boldCell)
+        }
+
+        // Add separator line
+        var separator = AttributedString("\n" + String(repeating: "─", count: 30))
+        separator.foregroundColor = .secondary
+        row.append(separator)
+
+        return row
+    }
+
+    mutating func visitTableBody(_ tableBody: Markdown.Table.Body) -> AttributedString {
+        var result = AttributedString()
+        for (index, child) in tableBody.children.enumerated() {
+            result.append(visit(child))
+            if index < tableBody.childCount - 1 {
+                result.append(AttributedString("\n"))
+            }
+        }
+        return result
+    }
+
+    mutating func visitTableRow(_ tableRow: Markdown.Table.Row) -> AttributedString {
+        var cells: [AttributedString] = []
+        for child in tableRow.children {
+            cells.append(visit(child))
+        }
+
+        var row = AttributedString()
+        for (index, cell) in cells.enumerated() {
+            if index > 0 {
+                var separator = AttributedString(" │ ")
+                separator.foregroundColor = .secondary
+                row.append(separator)
+            }
+            row.append(cell)
+        }
+        return row
+    }
+
+    mutating func visitTableCell(_ tableCell: Markdown.Table.Cell) -> AttributedString {
+        var result = AttributedString()
+        for child in tableCell.children {
             result.append(visit(child))
         }
         return result
@@ -354,10 +459,32 @@ struct PreviewRenderVisitor: MarkupVisitor {
 
     mutating func visitImage(_ image: Markdown.Image) -> AttributedString {
         let altText = image.plainText
-        var attr = AttributedString("[\(altText.isEmpty ? "image" : altText)]")
-        attr.foregroundColor = .secondary
-        attr.font = .system(size: 15).italic()
-        return attr
+        let displayText = altText.isEmpty ? "image" : altText
+
+        if let source = image.source, let url = URL(string: source) {
+            var attr = AttributedString("🖼 \(displayText)")
+            attr.foregroundColor = .blue
+            attr.underlineStyle = .single
+            attr.font = .system(size: 15)
+            attr.link = url
+            return attr
+        } else {
+            var attr = AttributedString("🖼 [\(displayText)]")
+            attr.foregroundColor = .secondary
+            attr.font = .system(size: 15).italic()
+            return attr
+        }
+    }
+
+    // MARK: - GFM Inline Elements
+
+    mutating func visitStrikethrough(_ strikethrough: Strikethrough) -> AttributedString {
+        var content = AttributedString()
+        for child in strikethrough.children {
+            content.append(visit(child))
+        }
+        content.strikethroughStyle = .single
+        return content
     }
 
     mutating func visitSoftBreak(_ softBreak: SoftBreak) -> AttributedString {

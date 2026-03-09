@@ -32,10 +32,35 @@ class GitHubService {
         }
     }
 
+    // MARK: - Branches
+
+    func listBranches(repo: GitHubRepository) async throws -> [GitHubBranch] {
+        let urlString = "https://api.github.com/repos/\(repo.owner.login)/\(repo.name)/branches?per_page=100"
+        guard let url = URL(string: urlString) else {
+            throw GitHubAPIError.networkError("Invalid URL")
+        }
+
+        let request = try authorizedRequest(url: url)
+        let (data, response) = try await URLSession.shared.data(for: request)
+        guard let http = response as? HTTPURLResponse else {
+            throw GitHubAPIError.networkError("Invalid response")
+        }
+
+        updateRateLimit(from: http)
+        try handleResponse(http, data: data)
+
+        do {
+            return try JSONDecoder.github.decode([GitHubBranch].self, from: data)
+        } catch {
+            throw GitHubAPIError.decodingError(error.localizedDescription)
+        }
+    }
+
     // MARK: - File Tree
 
-    func getFileTree(repo: GitHubRepository) async throws -> [GitHubFile] {
-        let urlString = "https://api.github.com/repos/\(repo.owner.login)/\(repo.name)/git/trees/\(repo.defaultBranch)?recursive=1"
+    func getFileTree(repo: GitHubRepository, branch: String? = nil) async throws -> [GitHubFile] {
+        let ref = branch ?? repo.defaultBranch
+        let urlString = "https://api.github.com/repos/\(repo.owner.login)/\(repo.name)/git/trees/\(ref)?recursive=1"
         guard let url = URL(string: urlString) else {
             throw GitHubAPIError.networkError("Invalid URL")
         }
@@ -61,9 +86,10 @@ class GitHubService {
 
     // MARK: - File Content
 
-    func getFileContent(repo: GitHubRepository, path: String) async throws -> (content: String, sha: String) {
+    func getFileContent(repo: GitHubRepository, path: String, ref: String? = nil) async throws -> (content: String, sha: String) {
         let encodedPath = path.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? path
-        let urlString = "https://api.github.com/repos/\(repo.owner.login)/\(repo.name)/contents/\(encodedPath)?ref=\(repo.defaultBranch)"
+        let branch = ref ?? repo.defaultBranch
+        let urlString = "https://api.github.com/repos/\(repo.owner.login)/\(repo.name)/contents/\(encodedPath)?ref=\(branch)"
         guard let url = URL(string: urlString) else {
             throw GitHubAPIError.networkError("Invalid URL")
         }
@@ -98,6 +124,98 @@ class GitHubService {
         return (content, fileResponse.sha)
     }
 
+    // MARK: - Create File
+
+    func createFile(repo: GitHubRepository, path: String, content: String, message: String, branch: String) async throws -> String {
+        let encodedPath = path.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? path
+        let urlString = "https://api.github.com/repos/\(repo.owner.login)/\(repo.name)/contents/\(encodedPath)"
+        guard let url = URL(string: urlString) else {
+            throw GitHubAPIError.networkError("Invalid URL")
+        }
+
+        var request = try authorizedRequest(url: url, method: "PUT")
+        request.setValue("application/json", forHTTPHeaderField: "Content-Type")
+
+        let base64Content = Data(content.utf8).base64EncodedString()
+        let body: [String: String] = [
+            "message": message,
+            "content": base64Content,
+            "branch": branch,
+        ]
+
+        request.httpBody = try JSONEncoder().encode(body)
+
+        let (data, response) = try await URLSession.shared.data(for: request)
+        guard let http = response as? HTTPURLResponse else {
+            throw GitHubAPIError.networkError("Invalid response")
+        }
+
+        updateRateLimit(from: http)
+        try handleResponse(http, data: data)
+
+        let saveResponse = try JSONDecoder.github.decode(GitHubSaveResponse.self, from: data)
+        return saveResponse.content.sha
+    }
+
+    // MARK: - Delete File
+
+    func deleteFile(repo: GitHubRepository, path: String, sha: String, message: String, branch: String) async throws {
+        let encodedPath = path.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? path
+        let urlString = "https://api.github.com/repos/\(repo.owner.login)/\(repo.name)/contents/\(encodedPath)"
+        guard let url = URL(string: urlString) else {
+            throw GitHubAPIError.networkError("Invalid URL")
+        }
+
+        var request = try authorizedRequest(url: url, method: "DELETE")
+        request.setValue("application/json", forHTTPHeaderField: "Content-Type")
+
+        let body: [String: String] = [
+            "message": message,
+            "sha": sha,
+            "branch": branch,
+        ]
+
+        request.httpBody = try JSONEncoder().encode(body)
+
+        let (data, response) = try await URLSession.shared.data(for: request)
+        guard let http = response as? HTTPURLResponse else {
+            throw GitHubAPIError.networkError("Invalid response")
+        }
+
+        updateRateLimit(from: http)
+        try handleResponse(http, data: data)
+    }
+
+    // MARK: - Commit History
+
+    func getCommitHistory(repo: GitHubRepository, path: String? = nil, branch: String? = nil) async throws -> [GitHubCommit] {
+        var urlString = "https://api.github.com/repos/\(repo.owner.login)/\(repo.name)/commits?per_page=30"
+        if let path {
+            urlString += "&path=\(path.addingPercentEncoding(withAllowedCharacters: .urlQueryAllowed) ?? path)"
+        }
+        if let branch {
+            urlString += "&sha=\(branch)"
+        }
+        guard let url = URL(string: urlString) else {
+            throw GitHubAPIError.networkError("Invalid URL")
+        }
+
+        let request = try authorizedRequest(url: url)
+        let (data, response) = try await URLSession.shared.data(for: request)
+        guard let http = response as? HTTPURLResponse else {
+            throw GitHubAPIError.networkError("Invalid response")
+        }
+
+        updateRateLimit(from: http)
+        try handleResponse(http, data: data)
+
+        do {
+            return try JSONDecoder.github.decode([GitHubCommit].self, from: data)
+        } catch {
+            throw GitHubAPIError.decodingError(error.localizedDescription)
+        }
+    }
+
     // MARK: - Save File (Commit & Push)
 
     func saveFile(repo: GitHubRepository, path: String, content: String, sha: String, message: String) async throws -> String {
@@ -128,7 +246,14 @@ class GitHubService {
         updateRateLimit(from: http)
 
         if http.statusCode == 409 {
-            throw GitHubAPIError.conflict(currentSHA: nil)
+            // Try to get the current SHA for conflict resolution
+            let currentSHA: String?
+            if let fileInfo = try? await getFileContent(repo: repo, path: path) {
+                currentSHA = fileInfo.sha
+            } else {
+                currentSHA = nil
+            }
+            throw GitHubAPIError.conflict(currentSHA: currentSHA)
         }
 
         try handleResponse(http, data: data)
@@ -210,7 +335,6 @@ class GitHubService {
         guard let first = components.first else { return }
 
         if components.count == 1 {
-            // Leaf node
             if tree[first] == nil {
                 tree[first] = GitHubFileNode(
                     name: first,
@@ -220,13 +344,11 @@ class GitHubService {
                     size: entry.size
                 )
             } else {
-                // Directory already exists from a deeper entry — update metadata
                 tree[first]?.sha = entry.sha
                 tree[first]?.type = entry.type == "tree" ? .dir : .file
                 tree[first]?.size = entry.size
             }
         } else {
-            // Intermediate directory
             if tree[first] == nil {
                 let dirPath = components.prefix(1).joined(separator: "/")
                 tree[first] = GitHubFileNode(
@@ -288,7 +410,7 @@ private struct GitTreeEntry: Codable {
     let size: Int?
 }
 
-private struct GitHubContentResponse: Codable {
+struct GitHubContentResponse: Codable {
     let sha: String
     let content: String?
     let encoding: String?
@@ -296,7 +418,7 @@ private struct GitHubContentResponse: Codable {
     let path: String
 }
 
-private struct GitHubSaveResponse: Codable {
+struct GitHubSaveResponse: Codable {
     let content: GitHubSaveContent
 
     struct GitHubSaveContent: Codable {
@@ -307,7 +429,7 @@ private struct GitHubSaveResponse: Codable {
 // MARK: - JSONDecoder Extension
 
 extension JSONDecoder {
-    fileprivate static let github: JSONDecoder = {
+    static let github: JSONDecoder = {
         let decoder = JSONDecoder()
         decoder.keyDecodingStrategy = .convertFromSnakeCase
         return decoder

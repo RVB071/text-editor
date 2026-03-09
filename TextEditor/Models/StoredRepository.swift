@@ -74,6 +74,19 @@ struct StoredRepository: Identifiable, Codable, Hashable {
     var color: Color {
         Color(hex: iconColor) ?? .blue
     }
+
+    func toGitHubRepository() -> GitHubRepository {
+        GitHubRepository(
+            id: repoId,
+            name: name,
+            fullName: fullName,
+            owner: GitHubRepository.GitHubOwner(login: owner, avatarUrl: ownerAvatarUrl),
+            isPrivate: isPrivate,
+            defaultBranch: defaultBranch,
+            description: repoDescription,
+            htmlUrl: htmlUrl
+        )
+    }
 }
 
 extension Color {

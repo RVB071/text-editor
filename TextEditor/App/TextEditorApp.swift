@@ -7,6 +7,8 @@ struct TextEditorApp: App {
     @State private var markdownService = MarkdownService()
     @State private var documentService = DocumentService()
     @State private var editorSettings = EditorSettings()
+    @State private var networkMonitor = NetworkMonitor()
+    @State private var showKeyboardShortcuts = false
 
     init() {
         let auth = GitHubAuthService()
@@ -23,6 +25,13 @@ struct TextEditorApp: App {
                 .environment(markdownService)
                 .environment(documentService)
                 .environment(editorSettings)
+                .environment(networkMonitor)
+                .task {
+                    networkMonitor.start()
+                }
+                .sheet(isPresented: $showKeyboardShortcuts) {
+                    KeyboardShortcutsView()
+                }
         }
         #if os(macOS)
         .defaultSize(width: 1200, height: 800)
@@ -125,6 +134,23 @@ struct TextEditorApp: App {
                 editorSettings.showPreview.toggle()
             }
             .keyboardShortcut("p", modifiers: [.command, .shift])
+
+            Button("Find") {
+                NotificationCenter.default.post(name: .toggleFind, object: nil)
+            }
+            .keyboardShortcut("f", modifiers: .command)
+
+            Button("Quick Open") {
+                NotificationCenter.default.post(name: .showQuickOpen, object: nil)
+            }
+            .keyboardShortcut("p", modifiers: .command)
+
+            Divider()
+
+            Button("Keyboard Shortcuts") {
+                showKeyboardShortcuts = true
+            }
+            .keyboardShortcut("/", modifiers: [.command, .shift])
         }
     }
 

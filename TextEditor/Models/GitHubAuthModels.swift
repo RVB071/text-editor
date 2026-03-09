@@ -52,6 +52,49 @@ struct GitHubUser: Codable, Identifiable, Sendable {
     }
 }
 
+
+// MARK: - Branch
+
+struct GitHubBranch: Codable, Identifiable, Sendable {
+    let name: String
+    var id: String { name }
+    let isProtected: Bool
+
+    enum CodingKeys: String, CodingKey {
+        case name
+        case isProtected = "protected"
+    }
+}
+
+// MARK: - Commit
+
+struct GitHubCommit: Codable, Identifiable, Sendable {
+    let sha: String
+    let commit: CommitDetail
+    let author: CommitAuthor?
+
+    var id: String { sha }
+
+    struct CommitDetail: Codable, Sendable {
+        let message: String
+        let author: CommitAuthorInfo
+
+        struct CommitAuthorInfo: Codable, Sendable {
+            let name: String
+            let date: String
+        }
+    }
+
+    struct CommitAuthor: Codable, Sendable {
+        let login: String
+        let avatarUrl: String
+
+        enum CodingKeys: String, CodingKey {
+            case login
+            case avatarUrl = "avatar_url"
+        }
+    }
+}
 // MARK: - Auth Method
 
 enum AuthMethod: Codable, Sendable {

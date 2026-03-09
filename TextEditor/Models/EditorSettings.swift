@@ -33,6 +33,7 @@ class EditorSettings {
     @ObservationIgnored @AppStorage("showPreview") var showPreview: Bool = true
     @ObservationIgnored @AppStorage("tabSize") var tabSize: Int = 4
     @ObservationIgnored @AppStorage("appearanceMode") var appearanceModeRaw: String = AppearanceMode.system.rawValue
+    @ObservationIgnored @AppStorage("autoSaveEnabled") var autoSaveEnabled: Bool = true
 
     var appearanceMode: AppearanceMode {
         get { AppearanceMode(rawValue: appearanceModeRaw) ?? .system }
@@ -44,14 +45,14 @@ class EditorSettings {
     }
 
     var editorFont: Font {
-        .system(size: fontSize, design: .monospaced)
+        .custom(fontFamily, size: fontSize)
     }
 
     var editorUIFont: PlatformFont {
         #if os(macOS)
-        return NSFont.monospacedSystemFont(ofSize: fontSize, weight: .regular)
+        return NSFont(name: fontFamily, size: fontSize) ?? NSFont.monospacedSystemFont(ofSize: fontSize, weight: .regular)
         #else
-        return UIFont.monospacedSystemFont(ofSize: fontSize, weight: .regular)
+        return UIFont(name: fontFamily, size: fontSize) ?? UIFont.monospacedSystemFont(ofSize: fontSize, weight: .regular)
         #endif
     }
 }

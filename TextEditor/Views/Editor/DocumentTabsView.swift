@@ -3,6 +3,8 @@ import SwiftUI
 struct DocumentTabsView: View {
     @Environment(DocumentService.self) private var documentService
     @Namespace private var tabNamespace
+    @State private var documentToClose: Document?
+    @State private var showCloseAlert = false
 
     var body: some View {
         ScrollView(.horizontal, showsIndicators: false) {
@@ -15,7 +17,10 @@ struct DocumentTabsView: View {
                         ) {
                             documentService.activateDocument(id: doc.id)
                         } onClose: {
-                            documentService.forceCloseDocument(id: doc.id)
+                            if !documentService.closeDocument(id: doc.id) {
+                                documentToClose = doc
+                                showCloseAlert = true
+                            }
                         }
                         .glassEffect(
                             doc.id == documentService.activeDocumentId
@@ -28,6 +33,28 @@ struct DocumentTabsView: View {
                 .padding(.horizontal, 8)
                 .padding(.vertical, 6)
             }
+        }
+        .alert("Unsaved Changes", isPresented: $showCloseAlert) {
+            Button("Save", role: nil) {
+                if let doc = documentToClose {
+                    if case .local = doc.source {
+                        try? documentService.saveLocalDocument(id: doc.id)
+                    }
+                    documentService.forceCloseDocument(id: doc.id)
+                }
+                documentToClose = nil
+            }
+            Button("Discard", role: .destructive) {
+                if let doc = documentToClose {
+                    documentService.forceCloseDocument(id: doc.id)
+                }
+                documentToClose = nil
+            }
+            Button("Cancel", role: .cancel) {
+                documentToClose = nil
+            }
+        } message: {
+            Text("'\(documentToClose?.displayName ?? "")' has unsaved changes.")
         }
     }
 }

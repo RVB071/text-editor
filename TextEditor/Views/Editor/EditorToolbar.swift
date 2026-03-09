@@ -22,6 +22,25 @@ struct EditorToolbar: View {
 
                 Spacer().frame(width: 12)
 
+                // Word count
+                Text("\(wordCount) words")
+                    .font(.caption2)
+                    .foregroundStyle(.secondary)
+                    .padding(.horizontal, 4)
+
+                Spacer().frame(width: 4)
+
+                // Find & Replace
+                Button {
+                    NotificationCenter.default.post(name: .toggleFind, object: nil)
+                } label: {
+                    Image(systemName: "magnifyingglass")
+                        .frame(width: 34, height: 34)
+                }
+                .glassEffect(.regular.interactive())
+                .glassEffectID("find", in: toolbarNamespace)
+
+                // Preview toggle
                 Button {
                     settings.showPreview.toggle()
                 } label: {
@@ -50,5 +69,9 @@ struct EditorToolbar: View {
             .padding(.horizontal, 12)
         }
         .symbolRenderingMode(.monochrome)
+    }
+
+    private var wordCount: Int {
+        document.content.split(whereSeparator: \.isWhitespace).count
     }
 }

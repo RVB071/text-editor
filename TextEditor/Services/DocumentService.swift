@@ -1,6 +1,19 @@
 import Foundation
 import SwiftUI
 
+struct RecentFile: Codable, Identifiable, Equatable {
+    let id: UUID
+    let title: String
+    let path: String
+    let source: RecentFileSource
+    let accessedAt: Date
+
+    enum RecentFileSource: String, Codable {
+        case local
+        case gitHub
+    }
+}
+
 @MainActor @Observable
 class DocumentService {
     private(set) var openDocuments: [Document] = []
@@ -12,6 +25,13 @@ class DocumentService {
     var errorMessage: String?
     var successMessage: String?
 
+    // Recent files
+    private(set) var recentFiles: [RecentFile] = []
+    private let maxRecentFiles = 10
+
+    // Auto-save
+    @ObservationIgnored private var autoSaveTask: Task<Void, Never>?
+
     var activeDocument: Document? {
         get { openDocuments.first { $0.id == activeDocumentId } }
         set {
@@ -22,6 +42,10 @@ class DocumentService {
 
     var hasUnsavedChanges: Bool {
         openDocuments.contains { $0.isModified }
+    }
+
+    init() {
+        loadRecentFiles()
     }
 
     // MARK: - Open
@@ -43,10 +67,10 @@ class DocumentService {
         )
         openDocuments.append(doc)
         activeDocumentId = doc.id
+        addToRecentFiles(title: url.lastPathComponent, path: url.path, source: .local)
     }
 
     func openGitHubFile(repo: GitHubRepository, file: GitHubFile, gitHubService: GitHubService) async throws {
-        // Already open? Just activate
         if let existing = openDocuments.first(where: {
             if case .gitHub(let r, let p, _) = $0.source {
                 return r.id == repo.id && p == file.path
@@ -72,6 +96,7 @@ class DocumentService {
         )
         openDocuments.append(doc)
         activeDocumentId = doc.id
+        addToRecentFiles(title: file.name, path: "\(repo.fullName)/\(file.path)", source: .gitHub)
     }
 
     func createNewDocument() {
@@ -117,10 +142,24 @@ class DocumentService {
 
     // MARK: - Content
 
-    func updateContent(id: UUID, content: String) {
+    func updateContent(id: UUID, content: String, autoSaveEnabled: Bool = false) {
         guard let idx = openDocuments.firstIndex(where: { $0.id == id }) else { return }
         openDocuments[idx].content = content
         openDocuments[idx].isModified = true
+
+        // Auto-save for local files only
+        if autoSaveEnabled, case .local = openDocuments[idx].source {
+            scheduleAutoSave(id: id)
+        }
+    }
+
+    private func scheduleAutoSave(id: UUID) {
+        autoSaveTask?.cancel()
+        autoSaveTask = Task { @MainActor in
+            try? await Task.sleep(for: .seconds(2))
+            guard !Task.isCancelled else { return }
+            try? saveLocalDocument(id: id)
+        }
     }
 
     // MARK: - Save
@@ -149,6 +188,58 @@ class DocumentService {
         openDocuments[idx].source = .gitHub(repo: repo, path: path, sha: newSHA)
         openDocuments[idx].isModified = false
         openDocuments[idx].lastSavedAt = Date()
+    }
+
+
+    func updateDocumentAfterPull(id: UUID, content: String, sha: String, repo: GitHubRepository, path: String) {
+        guard let idx = openDocuments.firstIndex(where: { $0.id == id }) else { return }
+        openDocuments[idx].source = .gitHub(repo: repo, path: path, sha: sha)
+        openDocuments[idx].content = content
+        openDocuments[idx].isModified = false
+    }
+
+    func updateDocumentAfterSave(id: UUID, sha: String, repo: GitHubRepository, path: String) {
+        guard let idx = openDocuments.firstIndex(where: { $0.id == id }) else { return }
+        openDocuments[idx].source = .gitHub(repo: repo, path: path, sha: sha)
+        openDocuments[idx].isModified = false
+        openDocuments[idx].lastSavedAt = Date()
+    }
+    // MARK: - Recent Files
+
+    private func addToRecentFiles(title: String, path: String, source: RecentFile.RecentFileSource) {
+        // Remove existing entry for same path
+        recentFiles.removeAll { $0.path == path }
+
+        let recent = RecentFile(
+            id: UUID(),
+            title: title,
+            path: path,
+            source: source,
+            accessedAt: Date()
+        )
+        recentFiles.insert(recent, at: 0)
+
+        if recentFiles.count > maxRecentFiles {
+            recentFiles = Array(recentFiles.prefix(maxRecentFiles))
+        }
+        saveRecentFiles()
+    }
+
+    func clearRecentFiles() {
+        recentFiles = []
+        saveRecentFiles()
+    }
+
+    private func saveRecentFiles() {
+        if let data = try? JSONEncoder().encode(recentFiles) {
+            UserDefaults.standard.set(data, forKey: "recentFiles")
+        }
+    }
+
+    private func loadRecentFiles() {
+        guard let data = UserDefaults.standard.data(forKey: "recentFiles"),
+              let files = try? JSONDecoder().decode([RecentFile].self, from: data) else { return }
+        recentFiles = files
     }
 
     // MARK: - Feedback Helpers

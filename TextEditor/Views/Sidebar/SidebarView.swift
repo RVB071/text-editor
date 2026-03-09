@@ -15,6 +15,12 @@ struct SidebarView: View {
     @State private var showRepoCustomize = false
     @State private var showSettings = false
     @State private var fileTreeError: String?
+    @State private var selectedBranch: String?
+    @State private var branches: [GitHubBranch] = []
+    @State private var showNewFileSheet = false
+    @State private var showCommitHistory = false
+    @State private var showQuickOpen = false
+    @State private var historyFilePath: String?
 
     var body: some View {
         List {
@@ -70,16 +76,46 @@ struct SidebarView: View {
                 }
 
                 if let storedRepo = selectedStoredRepo {
-                    Section(storedRepo.displayName) {
+                    Section {
                         if isLoadingTree {
-                            ProgressView()
-                                .frame(maxWidth: .infinity)
+                            SkeletonView()
                         } else if fileTree.isEmpty {
                             Text("No files found")
                                 .foregroundStyle(.secondary)
                         } else {
-                            FileTreeView(files: fileTree) { file in
-                                openFile(file, in: storedRepo)
+                            FileTreeView(
+                                files: filteredFileTree,
+                                onFileSelected: { file in
+                                    openFile(file, in: storedRepo)
+                                },
+                                repo: storedRepo.toGitHubRepository(),
+                                branch: selectedBranch
+                            )
+                        }
+                    } header: {
+                        HStack(spacing: 8) {
+                            Text(storedRepo.displayName)
+
+                            Spacer()
+
+                            if !branches.isEmpty {
+                                BranchSelectorView(
+                                    branches: branches,
+                                    selectedBranch: $selectedBranch,
+                                    defaultBranch: storedRepo.defaultBranch
+                                )
+                            }
+
+                            Button {
+                                showNewFileSheet = true
+                            } label: {
+                                Image(systemName: "doc.badge.plus")
+                            }
+
+                            Button {
+                                showCommitHistory = true
+                            } label: {
+                                Image(systemName: "clock.arrow.circlepath")
                             }
                         }
                     }
@@ -109,7 +145,35 @@ struct SidebarView: View {
                 RepoCustomizeView(repository: repo)
             }
         }
+        .sheet(isPresented: $showNewFileSheet) {
+            if let storedRepo = selectedStoredRepo {
+                NewFileSheet(
+                    repo: storedRepo.toGitHubRepository(),
+                    branch: selectedBranch ?? storedRepo.defaultBranch
+                )
+            }
+        }
+        .sheet(isPresented: $showCommitHistory) {
+            if let storedRepo = selectedStoredRepo {
+                CommitHistoryView(
+                    repo: storedRepo.toGitHubRepository(),
+                    filePath: historyFilePath
+                )
+            }
+        }
+        .sheet(isPresented: $showQuickOpen) {
+            if let storedRepo = selectedStoredRepo {
+                QuickOpenView(fileTree: fileTree) { file in
+                    openFile(file, in: storedRepo)
+                }
+            }
+        }
         .onChange(of: selectedStoredRepo) {
+            selectedBranch = nil
+            branches = []
+            Task { await loadFileTree() }
+        }
+        .onChange(of: selectedBranch) {
             Task { await loadFileTree() }
         }
         .alert("Failed to Load File Tree", isPresented: .init(
@@ -127,6 +191,13 @@ struct SidebarView: View {
         }
         .onReceive(NotificationCenter.default.publisher(for: .fileTreeNeedsRefresh)) { _ in
             Task { await loadFileTree() }
+        }
+        .onReceive(NotificationCenter.default.publisher(for: .showCommitHistory)) { notification in
+            historyFilePath = notification.object as? String
+            showCommitHistory = true
+        }
+        .onReceive(NotificationCenter.default.publisher(for: .showQuickOpen)) { _ in
+            showQuickOpen = true
         }
         #if os(iOS)
         .sheet(isPresented: $showSettings) {
@@ -152,20 +223,41 @@ struct SidebarView: View {
         #endif
     }
 
+    // MARK: - Filtered File Tree
+
+    private var filteredFileTree: [GitHubFile] {
+        if searchText.isEmpty { return fileTree }
+        return filterFiles(fileTree, matching: searchText)
+    }
+
+    private func filterFiles(_ files: [GitHubFile], matching query: String) -> [GitHubFile] {
+        files.compactMap { file in
+            if file.type == .dir {
+                if let children = file.children {
+                    let filtered = filterFiles(children, matching: query)
+                    if !filtered.isEmpty {
+                        return GitHubFile(
+                            name: file.name,
+                            path: file.path,
+                            type: file.type,
+                            sha: file.sha,
+                            size: file.size,
+                            children: filtered
+                        )
+                    }
+                }
+                return nil
+            } else {
+                return file.name.localizedCaseInsensitiveContains(query) ? file : nil
+            }
+        }
+    }
+
     // MARK: - Actions
 
     private func openFile(_ file: GitHubFile, in storedRepo: StoredRepository) {
         Task {
-            let githubRepo = GitHubRepository(
-                id: storedRepo.repoId,
-                name: storedRepo.name,
-                fullName: storedRepo.fullName,
-                owner: GitHubRepository.GitHubOwner(login: storedRepo.owner, avatarUrl: storedRepo.ownerAvatarUrl),
-                isPrivate: storedRepo.isPrivate,
-                defaultBranch: storedRepo.defaultBranch,
-                description: storedRepo.repoDescription,
-                htmlUrl: storedRepo.htmlUrl
-            )
+            let githubRepo = storedRepo.toGitHubRepository()
             do {
                 try await documentService.openGitHubFile(
                     repo: githubRepo,
@@ -186,19 +278,15 @@ struct SidebarView: View {
         isLoadingTree = true
         defer { isLoadingTree = false }
 
-        let githubRepo = GitHubRepository(
-            id: storedRepo.repoId,
-            name: storedRepo.name,
-            fullName: storedRepo.fullName,
-            owner: GitHubRepository.GitHubOwner(login: storedRepo.owner, avatarUrl: storedRepo.ownerAvatarUrl),
-            isPrivate: storedRepo.isPrivate,
-            defaultBranch: storedRepo.defaultBranch,
-            description: storedRepo.repoDescription,
-            htmlUrl: storedRepo.htmlUrl
-        )
+        let githubRepo = storedRepo.toGitHubRepository()
 
         do {
-            fileTree = try await gitHubService.getFileTree(repo: githubRepo)
+            fileTree = try await gitHubService.getFileTree(repo: githubRepo, branch: selectedBranch)
+
+            // Load branches if not yet loaded
+            if branches.isEmpty {
+                branches = (try? await gitHubService.listBranches(repo: githubRepo)) ?? []
+            }
         } catch {
             fileTree = []
             fileTreeError = error.localizedDescription

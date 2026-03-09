@@ -28,6 +28,7 @@ struct SettingsView: View {
                 }
 
                 Toggle("Word Wrap", isOn: Bindable(settings).wordWrap)
+                Toggle("Auto-Save Local Files", isOn: Bindable(settings).autoSaveEnabled)
             }
 
             Section("Preview") {

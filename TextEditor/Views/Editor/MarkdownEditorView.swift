@@ -3,6 +3,7 @@ import SwiftUI
 struct MarkdownEditorView: View {
     @Binding var document: Document
     @Environment(EditorSettings.self) private var settings
+    @State private var showFind = false
 
     var body: some View {
         TextEditor(text: Binding(
@@ -17,6 +18,9 @@ struct MarkdownEditorView: View {
         .fontDesign(.monospaced)
         .scrollContentBackground(.hidden)
         .autocorrectionDisabled()
+        .findNavigator(isPresented: $showFind)
+        .findDisabled(false)
+        .replaceDisabled(false)
         #if os(iOS)
         .textInputAutocapitalization(.never)
         #endif
@@ -25,5 +29,8 @@ struct MarkdownEditorView: View {
         #else
         .background(Color(uiColor: .systemBackground))
         #endif
+        .onReceive(NotificationCenter.default.publisher(for: .toggleFind)) { _ in
+            showFind.toggle()
+        }
     }
 }

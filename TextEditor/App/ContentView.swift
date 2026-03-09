@@ -34,6 +34,9 @@ struct ContentView: View {
                 try? documentService.openLocalFile(url: url)
             }
         }
+        .onDrop(of: [.fileURL], isTargeted: nil) { providers in
+            handleDrop(providers)
+        }
         .task {
             _ = await authService.restoreSession()
         }
@@ -52,5 +55,19 @@ struct ContentView: View {
             return .handled
         }
         #endif
+    }
+
+    private func handleDrop(_ providers: [NSItemProvider]) -> Bool {
+        var handled = false
+        for provider in providers {
+            _ = provider.loadObject(ofClass: URL.self) { url, _ in
+                guard let url else { return }
+                Task { @MainActor in
+                    try? documentService.openLocalFile(url: url)
+                }
+            }
+            handled = true
+        }
+        return handled
     }
 }
